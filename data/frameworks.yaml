@@ -1,0 +1,12 @@
+# Ethical frameworks the player can choose to "play as".
+# Each choice in a scenario scores against these keys.
+frameworks:
+  utilitarian:
+    name: Utilitarianism
+    summary: The right action produces the greatest good for the greatest number.
+  deontological:
+    name: Deontology
+    summary: Follow your duties and the rules, whatever the consequences.
+  virtue:
+    name: Virtue Ethics
+    summary: Act as a person of good character (honest, brave, fair) would act.

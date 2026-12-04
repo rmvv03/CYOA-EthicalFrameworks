@@ -1,0 +1,9 @@
+services:
+  game:
+    build: .
+    image: ethics-adventure
+    stdin_open: true   # keep STDIN open so the player can type
+    tty: true          # give the game a real terminal (colors, clear screen)
+    volumes:
+      # Mount scenario data so writers can edit YAML without rebuilding
+      - ./data:/app/data:ro
