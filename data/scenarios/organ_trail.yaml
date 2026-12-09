@@ -1,0 +1,364 @@
+id: organ_trail
+title: "The Organ Trail"
+blurb: "A transplant coordinator has one liver, a waiting list, and a lot of pressure."
+cyber: false
+order: 2
+intro: >
+  You are the transplant coordinator at Mountain West Regional Hospital. It's
+  Friday night. A donor has just died in a car accident, and a healthy liver
+  is available. A liver lasts about 12 hours outside the body. The clock has
+  started.
+start: call
+
+stats:
+  trust:   {name: Hospital Trust, start: 45, max: 100, fail: fail_trust}
+  morale:  {name: Team Morale,    start: 45, max: 100, fail: fail_morale}
+  stamina: {name: Your Stamina,   start: 55, max: 100, fail: fail_stamina}
+
+events:
+  - id: nap
+    title: A Nurse's Advice
+    chance: 0.4
+    text: >
+      Nurse Okafor hands you a coffee and says, "You've been up 20 hours. Take 30
+      minutes in the on-call room. I'll wake you if anything changes."
+    choices:
+      - text: "Take the nap."
+        outcome: "You came back sharper."
+        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        why:
+          utilitarian: "A rested coordinator makes fewer deadly mistakes."
+          deontological: "Caring for yourself is part of your duty to patients."
+          virtue: "Humility to accept help: practical wisdom."
+        effects: {stamina: 20, morale: 5}
+      - text: "Wave her off. There's too much to do."
+        outcome: "You kept going, slower and foggier."
+        scores: {utilitarian: -1, deontological: 0, virtue: -1}
+        why:
+          utilitarian: "Exhaustion raises the risk of errors for everyone."
+          deontological: "No rule broken, but you're less able to do your duty."
+          virtue: "Pride dressed up as dedication."
+        effects: {stamina: -10}
+
+  - id: steak_dinner
+    title: A Free Dinner
+    chance: 0.3
+    text: >
+      A drug company rep texts: she'd love to take you to the nicest steakhouse
+      in town to "talk about" her company's anti-rejection drug.
+    choices:
+      - text: "Politely decline."
+        outcome: "Your prescribing stayed free of any appearance of influence."
+        scores: {utilitarian: 1, deontological: 2, virtue: 2}
+        why:
+          utilitarian: "Keeps choices about drugs based on what's best for patients."
+          deontological: "Hospital conflict-of-interest rules forbid it."
+          virtue: "Temperance and integrity."
+      - text: "Accept. You deserve a good meal."
+        outcome: "A local reporter later listed you among staff taking pharma meals."
+        scores: {utilitarian: -1, deontological: -2, virtue: -1}
+        why:
+          utilitarian: "Erodes trust in the whole hospital."
+          deontological: "Breaks conflict-of-interest rules."
+          virtue: "Small compromises shape character."
+        effects: {trust: -10, stamina: 5}
+
+  - id: resident_error
+    title: A Small Mistake
+    chance: 0.35
+    text: >
+      You notice a new resident, Dr. Patel, gave a patient the wrong dose of a
+      blood thinner. No harm was done. She sees you noticed and quietly asks you
+      not to say anything.
+    choices:
+      - text: "Help her report it through the safety system, which focuses on fixing problems, not blame."
+        outcome: "The report led to a clearer dosing chart for the whole unit."
+        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Fixing the system prevents the next patient's harm."
+          deontological: "Patient safety reporting is mandatory."
+          virtue: "Honest and kind together, like a mentor."
+        effects: {morale: 5}
+      - text: "Keep her secret."
+        outcome: "Three weeks later another resident made the same mistake. That patient was harmed."
+        scores: {utilitarian: -2, deontological: -2, virtue: -1}
+        why:
+          utilitarian: "The hidden flaw hurt someone else later."
+          deontological: "Violates your duty to report safety events."
+          virtue: "Kind to her, unkind to future patients."
+
+nodes:
+  call:
+    when: "Friday, 11:48 PM"
+    text: >
+      The national matching system ranks Maria Lopez first for the liver. She's a
+      58-year-old teacher with liver disease caused by alcohol, and she has been
+      sober for 18 months. Second is Jake, a 24-year-old who's very sick but
+      slightly more stable. The surgeon, Dr. Hale, says, "Give it to the kid.
+      More years of life."
+    choices:
+      - text: "Follow the matching list. The liver goes to Maria."
+        next: board_call
+        outcome: "Maria received the transplant. Jake stayed on the list."
+        scores: {utilitarian: 0, deontological: 3, virtue: 2}
+        why:
+          utilitarian: "Fair, but may not maximize total years of life."
+          deontological: "The list is the fair rule everyone agreed to."
+          virtue: "Fairness without judging Maria's past."
+        effects: {trust: 10, morale: -5}
+      - text: "Push to skip Maria and give it to Jake."
+        next: board_call
+        outcome: "Jake got the liver; Maria's family filed a complaint."
+        scores: {utilitarian: 2, deontological: -3, virtue: -1}
+        why:
+          utilitarian: "Likely more years of life gained."
+          deontological: "Breaks the allocation rules and Maria's fair claim."
+          virtue: "Judges a person by her past, not who she is now."
+        effects: {trust: -20, morale: 5}
+      - text: "Call the on-call ethics committee for a quick review."
+        next: board_call
+        outcome: "The committee confirmed the list in 90 minutes. The liver was still viable."
+        scores: {utilitarian: 0, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Small delay risk for a clearer decision."
+          deontological: "Uses the proper process to settle a hard question."
+          virtue: "Humility to seek wise counsel."
+        effects: {stamina: -10, trust: 5}
+
+  board_call:
+    when: "Saturday, 1:15 AM"
+    text: >
+      Your phone buzzes. It's Gerald Banks, chair of the hospital's board. His
+      nephew is fourth on the kidney waiting list. Gerald mentions a $10 million
+      gift for a new transplant wing, and says the gift "would be a lot easier"
+      if his nephew moved up.
+    choices:
+      - text: "Politely refuse, and write down exactly what he said."
+        next: family
+        outcome: "The gift was delayed. Your notes later protected the hospital."
+        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "The wing helps many people, but a rigged list hurts trust in every transplant."
+          deontological: "Organs can never be bought, directly or indirectly."
+          virtue: "Integrity under pressure from someone powerful."
+        effects: {trust: 5, morale: 5}
+      - text: "Say you'll \"see what you can do,\" just to end the call."
+        next: family
+        outcome: "Gerald thought you'd agreed. He followed up three times."
+        scores: {utilitarian: -1, deontological: -2, virtue: -2}
+        why:
+          utilitarian: "Postpones the conflict and makes it bigger."
+          deontological: "A false promise is still a lie."
+          virtue: "Cowardly evasion."
+        effects: {stamina: -10}
+      - text: "Move the nephew up. Think how many lives the new wing will save."
+        next: audit
+        outcome: "The nephew got a kidney ahead of three sicker patients."
+        scores: {utilitarian: -1, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "The wing would save lives, but corrupting the list destroys trust in donation."
+          deontological: "Selling a place in line is illegal and unjust."
+          virtue: "Corrupt."
+        effects: {trust: -25}
+
+  audit:
+    when: "Two Weeks Later"
+    text: >
+      A routine national audit flags that a patient jumped three places on the
+      kidney list. The auditor asks you to explain.
+    choices:
+      - text: "Tell the truth about the call and what you did."
+        next: end_reckoning
+        outcome: "You lost your job, and the board chair resigned."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "The truth fixes the system for future patients."
+          deontological: "Honesty, even at great cost."
+          virtue: "Repentance and courage."
+        effects: {morale: -10}
+      - text: "Blame it on a data entry error by a junior coordinator."
+        next: end_scandal
+        outcome: "A junior coordinator was suspended for your decision."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "An innocent person harmed; the real problem left in place."
+          deontological: "Lying and blaming someone innocent."
+          virtue: "Cowardly and unjust."
+        effects: {morale: -30, trust: -10}
+
+  family:
+    when: "Saturday, 4:00 AM"
+    text: >
+      The donor, Ben, signed up as an organ donor on his driver's license. His
+      son agrees with donating. His daughter Emily, overwhelmed with grief,
+      begs you to stop: "Don't cut him up. Please." Legally, Ben's registration
+      is consent.
+    choices:
+      - text: "Proceed as Ben wished, while staying with Emily and explaining gently."
+        next: crisis
+        outcome: "Ben's organs saved four lives. Emily later thanked you for staying with her."
+        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Four lives saved."
+          deontological: "Respects Ben's own choice about his body."
+          virtue: "Compassion and resolve together."
+        effects: {stamina: -15, morale: 5}
+      - text: "Stop the donation to spare Emily more pain."
+        next: crisis
+        outcome: "The organs were lost. Four patients kept waiting; one died."
+        scores: {utilitarian: -3, deontological: -1, virtue: 0}
+        why:
+          utilitarian: "Lives lost to spare one person's pain."
+          deontological: "Overrides Ben's clearly stated wishes."
+          virtue: "Compassionate to Emily, but not to the patients or Ben."
+        effects: {morale: -15}
+      - text: "Proceed quickly, and have security keep Emily out of the room."
+        next: crisis
+        outcome: "Organs recovered. Emily went on the news to describe how she was treated."
+        scores: {utilitarian: 2, deontological: 1, virtue: -2}
+        why:
+          utilitarian: "Lives saved, but public trust in donation was hurt."
+          deontological: "Legally correct; treated Emily as an obstacle."
+          virtue: "Cold."
+        effects: {trust: -15}
+
+  crisis:
+    when: "Saturday, 9:00 AM"
+    text: >
+      You've been awake for 30 hours. The kidney surgery is about to start when
+      you spot a mismatch in the blood-type paperwork. It's probably a typo, but
+      re-running the test takes three hours, and the surgeon is already
+      scrubbed in and annoyed.
+    choices:
+      - text: "Stop everything and re-run the test."
+        next: social
+        outcome: "It was a typo. The surgery went fine, three hours late."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        why:
+          utilitarian: "A wrong-blood-type transplant can kill. Three hours is cheap."
+          deontological: "Safety checks are not optional."
+          virtue: "The courage to slow down when everyone wants speed."
+        effects: {stamina: -10, morale: -5}
+      - text: "It's obviously a typo. Let them proceed."
+        next: end_luck
+        outcome: "It was a typo. This time."
+        scores: {utilitarian: -2, deontological: -3, virtue: -2}
+        why:
+          utilitarian: "You gambled a life on a guess."
+          deontological: "Skipping a required safety check."
+          virtue: "Reckless, made worse by exhaustion."
+      - text: "Hand off to a rested coordinator, tell them about the mismatch, and go home."
+        next: social
+        outcome: "The fresh coordinator re-ran the test. You slept for 14 hours."
+        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Best outcome: the check is done, and a tired person is out of the loop."
+          deontological: "Fulfills your duty by passing it on responsibly."
+          virtue: "Knowing your limits is wisdom."
+        effects: {stamina: 30}
+
+  social:
+    when: "Monday, 7:00 AM"
+    text: >
+      A video goes viral: "Hospital gives liver to an ALCOHOLIC over a dying
+      young man!" Jake's mother is crying on the morning news. Your inbox is
+      full of hate mail.
+    choices:
+      - text: "Work with the hospital to explain how fair allocation works, without naming any patient."
+        next: end_fair
+        outcome: "The explainer was shared widely. Donor sign-ups in the state went up."
+        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Restores trust in donation, which saves future lives."
+          deontological: "Truthful while protecting patient privacy."
+          virtue: "Calm, honest and kind."
+        effects: {trust: 15}
+      - text: "Say nothing at all. Patient privacy comes first."
+        next: end_quiet
+        outcome: "The story faded slowly. Trust took a hit."
+        scores: {utilitarian: 0, deontological: 2, virtue: 1}
+        why:
+          utilitarian: "Misinformation spread unanswered."
+          deontological: "Privacy perfectly protected."
+          virtue: "Careful, but maybe too passive."
+        effects: {trust: -10}
+      - text: "Leak Maria's 18 months of sobriety records to prove she deserved it."
+        next: end_breach
+        outcome: "Maria's private medical history was all over the internet."
+        scores: {utilitarian: -1, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Quieted critics, but scared patients away from honest care."
+          deontological: "A serious violation of medical privacy law."
+          virtue: "Used a patient as a shield."
+        effects: {trust: -20}
+
+  end_fair:
+    ending: true
+    title: "The Fair Trail"
+    text: >
+      Maria goes back to teaching third grade in the fall. Jake gets a liver six
+      weeks later from another donor. Four families live because of Ben. Not
+      everyone agreed with you, but everyone could see the rules were fair.
+
+  end_quiet:
+    ending: true
+    title: "Silent Treatment"
+    text: >
+      The patients recover. You protected their privacy completely, but the
+      viral video is still the only story most people heard. Donor sign-ups
+      dip that year.
+
+  end_luck:
+    ending: true
+    title: "Lucky, Not Good"
+    text: >
+      It really was a typo. The transplant works. But in your next performance
+      review your supervisor asks: "What if it wasn't?" You don't have an
+      answer.
+
+  end_breach:
+    ending: true
+    title: "Privacy Breach"
+    text: >
+      Maria files a federal privacy complaint. The hospital pays a large fine,
+      and you lose your license. The critics move on to the next outrage.
+
+  end_reckoning:
+    ending: true
+    title: "The Reckoning"
+    text: >
+      You lose your job. Gerald resigns from the board. A new rule requires any
+      contact from donors about the waiting list to be reported. Years later,
+      your confession is taught in hospital ethics classes.
+
+  end_scandal:
+    ending: true
+    title: "Scandal"
+    text: >
+      Investigators find Gerald's phone records. The cover-up is worse than the
+      original act. You, Gerald, and the hospital's transplant program are all
+      shut down.
+
+  fail_trust:
+    ending: true
+    title: "The Program Is Shut Down"
+    epitaph: "Lost the public's trust, one organ at a time."
+    text: >
+      State regulators suspend Mountain West's transplant program. Patients now
+      have to travel 400 miles. Hospital Trust ran out.
+
+  fail_morale:
+    ending: true
+    title: "The Team Walks Out"
+    epitaph: "Nobody would work a shift with them."
+    text: >
+      Half of your team transfers to other hospitals. The program can't run
+      without them. Team Morale ran out.
+
+  fail_stamina:
+    ending: true
+    title: "You Have Died of Exhaustion"
+    epitaph: "Should have taken the nap."
+    text: >
+      You collapse in the hallway and wake up as a patient. (You'll be fine.
+      But you're done for this trail.) Your Stamina ran out.

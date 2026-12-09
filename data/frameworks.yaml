@@ -1,12 +1,33 @@
-# Ethical frameworks the player can choose to "play as".
+# Ethical frameworks the player can be assigned by the wheel.
 # Each choice in a scenario scores against these keys.
+#   name      shown everywhere
+#   short     one-letter tag used in the compact score lines on the roadmap
+#   summary   one sentence, shown when the wheel lands
+#   question  the question this framework asks before every decision
+#   thinkers  who is usually associated with it
+#   strength / weakness   shown on the "Learn about the frameworks" screen
 frameworks:
   utilitarian:
     name: Utilitarianism
+    short: U
     summary: The right action produces the greatest good for the greatest number.
+    question: Which choice leads to the best overall outcome for everyone affected?
+    thinkers: Jeremy Bentham, John Stuart Mill
+    strength: Takes consequences seriously and counts everyone's wellbeing equally.
+    weakness: Can justify harming a few people if the math works out for the many.
   deontological:
     name: Deontology
+    short: D
     summary: Follow your duties and the rules, whatever the consequences.
+    question: What is my duty here, and what rule would I want everyone to follow?
+    thinkers: Immanuel Kant, W. D. Ross
+    strength: Protects rights and honesty; people are never just a means to an end.
+    weakness: Rules can clash with each other, and rigid rule-following can cause harm.
   virtue:
     name: Virtue Ethics
+    short: V
     summary: Act as a person of good character (honest, brave, fair) would act.
+    question: What would a person of real integrity, courage and compassion do?
+    thinkers: Aristotle, Alasdair MacIntyre
+    strength: Focuses on who you are becoming, not just on one decision.
+    weakness: Gives less precise answers when two virtues pull in different directions.

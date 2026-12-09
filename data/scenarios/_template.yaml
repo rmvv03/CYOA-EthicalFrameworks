@@ -1,0 +1,95 @@
+# TEMPLATE: copy this file (without the leading "_") to make a new scenario.
+# Files starting with "_" are skipped by the game.
+#
+# Top level
+#   id, title        title shows in the scenario menu
+#   blurb            one line under the title in the menu
+#   cyber            true -> tagged [Cyber], false -> [Everyday]
+#   order            menu position (lower comes first)
+#   intro            shown before the first decision
+#   start            id of the first node
+#   stats            Oregon-Trail-style gauges. If one hits 0 the game jumps to its `fail` node.
+#   events           random events that can pop up between decisions (each fires at most once)
+#   nodes            the story
+#
+# A decision node:   when (label above the status bar), text, choices
+# An ending node:    ending: true, title, text   (fail endings also take an `epitaph` for the tombstone)
+#
+# Each choice:
+#   text      what the player sees
+#   next      node id it leads to (not used inside events)
+#   outcome   one line on the end-of-game roadmap
+#   scores    points per framework, roughly -3..3 (keys from frameworks.yaml)
+#   why       one short reason per framework, shown on the roadmap
+#   effects   optional changes to stats, e.g. {trust: -10}
+#
+# Check your work with:  python tools/validate.py
+id: template
+title: "Template Trail"
+blurb: "Copy me."
+cyber: false
+order: 99
+intro: >
+  Set the scene here.
+start: first
+
+stats:
+  trust: {name: Trust, start: 60, max: 100, fail: fail_trust}
+
+events:
+  - id: example_event
+    title: Something Happens
+    chance: 0.3
+    before: [second]          # optional: only fire right before these nodes
+    text: >
+      An event with no choices just applies its effects.
+    effects: {trust: -5}
+
+nodes:
+  first:
+    when: "Day 1"
+    text: >
+      Describe the dilemma.
+    choices:
+      - text: "Do the right thing."
+        next: second
+        outcome: "What happened because of it."
+        scores: {utilitarian: 2, deontological: 2, virtue: 2}
+        why:
+          utilitarian: "Why this helps or hurts overall."
+          deontological: "Which duty or rule it keeps or breaks."
+          virtue: "Which virtue or vice it shows."
+        effects: {trust: 5}
+      - text: "Do the wrong thing."
+        next: second
+        outcome: "What happened because of it."
+        scores: {utilitarian: -1, deontological: -2, virtue: -2}
+        why:
+          utilitarian: "..."
+          deontological: "..."
+          virtue: "..."
+        effects: {trust: -30}
+
+  second:
+    when: "Day 2"
+    text: >
+      Another dilemma.
+    choices:
+      - text: "Finish."
+        next: the_end
+        outcome: "..."
+        scores: {utilitarian: 0, deontological: 0, virtue: 0}
+        why: {utilitarian: "...", deontological: "...", virtue: "..."}
+
+  the_end:
+    ending: true
+    title: "A Good Ending"
+    text: >
+      Wrap up the story.
+
+  fail_trust:
+    ending: true
+    title: "Trust Ran Out"
+    epitaph: "Nobody believed a word."
+    text: >
+      What happens when this gauge hits zero.

@@ -1,0 +1,313 @@
+id: finals_week
+title: "Finals Week"
+blurb: "Five days, four finals, one leaked answer key. Survive with your integrity intact."
+cyber: false
+order: 4
+intro: >
+  It's finals week. You have four exams, a group project and a 10-page paper
+  between you and winter break. Your scholarship needs a 3.5 GPA. You're
+  running on cereal and four hours of sleep a night. What could go wrong?
+start: leak
+
+stats:
+  gpa:     {name: Grades,      start: 45, max: 100, fail: fail_gpa}
+  sleep:   {name: Sleep,       start: 45, max: 100, fail: fail_sleep}
+  friends: {name: Friendships, start: 45, max: 100, fail: fail_friends}
+
+events:
+  - id: sign_in
+    title: A Small Favor
+    chance: 0.35
+    text: >
+      Your friend Marcus texts: "Sleeping in. Can you sign me in for the review
+      session? Attendance is 5% of the grade lol."
+    choices:
+      - text: "\"Sorry, can't do that. I'll send you my notes though.\""
+        outcome: "Marcus was annoyed for an hour, then grateful for the notes."
+        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "He still got the material without the risk of getting caught."
+          deontological: "Signing for someone is lying to the professor."
+          virtue: "Honest, but still a good friend."
+        effects: {friends: -5}
+      - text: "Sign him in. It's no big deal."
+        outcome: "The TA did a head count. You both got honor code warnings."
+        scores: {utilitarian: -1, deontological: -3, virtue: -2}
+        why:
+          utilitarian: "Risk for both of you, for 5%."
+          deontological: "Forgery, even small, is dishonest."
+          virtue: "Small lies become habits."
+        effects: {gpa: -10}
+
+  - id: energy_drinks
+    title: All-Nighter?
+    chance: 0.4
+    text: >
+      Your roommate offers you a 4-pack of energy drinks. "We're pulling an
+      all-nighter. You in?"
+    choices:
+      - text: "No thanks. Study until 11, then sleep."
+        outcome: "Rested brains remember more. Who knew."
+        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        why:
+          utilitarian: "Better performance and better health."
+          deontological: "You have a duty to take care of your body."
+          virtue: "Temperance and self-control."
+        effects: {sleep: 15}
+      - text: "Crack one open. Sleep is for the weak."
+        outcome: "You studied all night and forgot half of it by morning."
+        scores: {utilitarian: -1, deontological: -1, virtue: -1}
+        why:
+          utilitarian: "Hurt your health and your grade."
+          deontological: "Neglects care for your own body."
+          virtue: "Intemperance."
+        effects: {sleep: -20, gpa: 5}
+
+  - id: mom_calls
+    title: Mom Calls
+    chance: 0.3
+    text: >
+      Your mom calls just to say she's proud of you and she's praying for you this
+      week. You didn't know how much you needed that.
+    effects: {friends: 10, sleep: 5}
+
+nodes:
+  leak:
+    when: "Monday, 10:00 PM"
+    text: >
+      Your roommate Jordan adds you to a group chat. Someone has posted what they
+      claim is the full answer key to tomorrow's Data Structures final, taken
+      from the TA's unlocked laptop. 40 people are in the chat.
+    choices:
+      - text: "Leave the chat and tell the professor."
+        next: group
+        outcome: "The exam was rewritten overnight. Half the chat figured out it was you."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Protects fair grades for 200 students."
+          deontological: "The honor code asks you to report cheating."
+          virtue: "Integrity, and the courage to be unpopular."
+        effects: {friends: -20}
+      - text: "Leave the chat without looking, and tell no one."
+        next: group
+        outcome: "You stayed clean. Thirty students cheated and the curve punished everyone else."
+        scores: {utilitarian: -1, deontological: 1, virtue: 1}
+        why:
+          utilitarian: "Honest students paid for others' cheating."
+          deontological: "You didn't cheat, but you didn't report it either."
+          virtue: "Personally honest, but not brave."
+      - text: "Look at the answers."
+        next: group
+        outcome: "You aced it. The professor found out in January."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Unfair to every honest student on the curve."
+          deontological: "Cheating is lying about what you know."
+          virtue: "Dishonest."
+        effects: {gpa: 15}
+
+  group:
+    when: "Tuesday, 3:00 PM"
+    text: >
+      Peer evaluations for the group project are due. Your teammate Kai did
+      almost nothing all semester. Tonight Kai finally tells you why: his dad has
+      been in the hospital since October.
+    choices:
+      - text: "Rate Kai honestly, add a note about his situation, and encourage him to talk to the professor."
+        next: ta_error
+        outcome: "Kai got an incomplete and finished the work over break."
+        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Fair to the team, and Kai gets real help."
+          deontological: "Honest evaluation, as you agreed to give."
+          virtue: "Honesty and compassion together."
+        effects: {friends: 5, sleep: -5}
+      - text: "Give Kai full marks. He's been through enough."
+        next: ta_error
+        outcome: "Kai passed. The other two teammates felt cheated."
+        scores: {utilitarian: 0, deontological: -2, virtue: 0}
+        why:
+          utilitarian: "Helps Kai, but unfair to those who did the work."
+          deontological: "A dishonest evaluation."
+          virtue: "Kind, but at the cost of the truth."
+        effects: {friends: 5}
+      - text: "Give Kai a zero and roast him in the comments."
+        next: ta_error
+        outcome: "Kai failed the class. Your comments got passed around."
+        scores: {utilitarian: -2, deontological: 1, virtue: -3}
+        why:
+          utilitarian: "Hurt someone already struggling."
+          deontological: "Technically accurate, but cruel."
+          virtue: "Harsh and unforgiving."
+        effects: {friends: -15}
+
+  ta_error:
+    when: "Wednesday, 9:00 AM"
+    text: >
+      Final grades for Statistics are posted. You notice the TA added your
+      midterm wrong: you got 12 points you didn't earn. It bumps you from a B+ to
+      an A-, which your scholarship really needs.
+    choices:
+      - text: "Email the TA and point out the mistake."
+        next: paper
+        outcome: "Back to a B+. The professor wrote you a scholarship recommendation letter."
+        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "A small personal cost for a fair system."
+          deontological: "Keeping points you know you didn't earn is dishonest."
+          virtue: "Honest in the dark, when no one's watching."
+        effects: {gpa: -10}
+      - text: "Keep quiet. Mistakes happen, and this one went your way."
+        next: paper
+        outcome: "Nobody ever noticed. You did."
+        scores: {utilitarian: 0, deontological: -2, virtue: -2}
+        why:
+          utilitarian: "No one directly harmed, but the curve shifts slightly."
+          deontological: "Accepting what isn't yours."
+          virtue: "Dishonesty by staying silent."
+        effects: {gpa: 10}
+
+  paper:
+    when: "Thursday, 2:00 AM"
+    text: >
+      Your 10-page history paper is due at 8 a.m. You have three pages. A friend
+      offers you her A-graded paper on the same topic from two years ago. An AI
+      tool could also write the whole thing in thirty seconds, which the syllabus
+      forbids.
+    choices:
+      - text: "Write it yourself, even if it's not your best."
+        next: exam
+        outcome: "A B- paper that was all yours."
+        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "You learned the material, which was the point."
+          deontological: "Honest work, as the syllabus requires."
+          virtue: "Perseverance and honesty."
+        effects: {sleep: -20}
+      - text: "Email the professor, explain honestly, and ask for an extension."
+        next: exam
+        outcome: "She gave you 48 hours and a 5% penalty."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        why:
+          utilitarian: "Better paper, better sleep, small penalty."
+          deontological: "Honest about your situation."
+          virtue: "Humility to ask for help."
+        effects: {sleep: 10, gpa: -5}
+      - text: "Turn in your friend's old paper with a few changes."
+        next: flagged
+        outcome: "The plagiarism checker matched it in four seconds."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Risks both your record and your friend's."
+          deontological: "Plagiarism is lying about authorship."
+          virtue: "Dishonest."
+        effects: {sleep: 15}
+
+  flagged:
+    when: "Thursday, 4:00 PM"
+    text: >
+      The professor emails you: "Your paper is a 91% match to a paper submitted
+      in 2024. Please come to my office tomorrow at 9 a.m."
+    choices:
+      - text: "Go to her office and tell her the whole truth."
+        next: exam
+        outcome: "You failed the paper, but not the class. She respected the honesty."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "The least damage for everyone, including your friend."
+          deontological: "Honesty, finally."
+          virtue: "Owning a mistake is the start of integrity."
+        effects: {gpa: -15}
+      - text: "Say it must be a coincidence. You've never seen that paper."
+        next: end_expelled
+        outcome: "Your friend's email to you was in the evidence file."
+        scores: {utilitarian: -3, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Dragged your friend down with you."
+          deontological: "A second lie to cover the first."
+          virtue: "Doubling down on dishonesty."
+        effects: {gpa: -30, friends: -20}
+
+  exam:
+    when: "Friday, 8:00 AM"
+    text: >
+      Last final. Halfway through, you notice the student next to you reading
+      notes off a phone hidden in his sleeve. The proctor is grading papers at the
+      front of the room.
+    choices:
+      - text: "After you finish, quietly tell the proctor what you saw."
+        next: end_integrity
+        outcome: "The proctor handled it after the exam. No scene, but justice done."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "A fair curve for everyone."
+          deontological: "Reporting cheating keeps the system fair."
+          virtue: "Integrity, done with discretion."
+      - text: "Ignore it and focus on your own test."
+        next: end_neutral
+        outcome: "You finished your exam. He got an A."
+        scores: {utilitarian: 0, deontological: 1, virtue: 1}
+        why:
+          utilitarian: "No harm from you, but no help either."
+          deontological: "Your own work stayed honest."
+          virtue: "Focused, but passive."
+      - text: "Lean over and read his phone too."
+        next: end_caught
+        outcome: "The proctor looked up at exactly the wrong moment."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Cheating hurts every honest student."
+          deontological: "Cheating is dishonest."
+          virtue: "Gave in to temptation."
+        effects: {gpa: -25}
+
+  end_integrity:
+    ending: true
+    title: "Honor Roll of Character"
+    text: >
+      Winter break. Whatever your transcript says, you earned every point on it,
+      and you can look anyone in the eye about how you got there.
+
+  end_neutral:
+    ending: true
+    title: "Made It Through"
+    text: >
+      Winter break. You survived. You didn't do anything wrong, exactly. But
+      you keep thinking about everything you saw and said nothing about.
+
+  end_caught:
+    ending: true
+    title: "Caught Red-Handed"
+    text: >
+      Zero on the final, and an honor code hearing in January. One glance cost a
+      semester.
+
+  end_expelled:
+    ending: true
+    title: "Expelled"
+    text: >
+      Lying during an academic integrity investigation is treated more seriously
+      than the original act. You're suspended for a year. Your friend is put on
+      probation too.
+
+  fail_gpa:
+    ending: true
+    title: "Academic Probation"
+    epitaph: "Lost the scholarship, found the lesson."
+    text: >
+      Your GPA drops below the cutoff. The scholarship is gone. Grades ran out.
+
+  fail_sleep:
+    ending: true
+    title: "You Have Died of Exhaustion"
+    epitaph: "Fell asleep in the testing center. Snored."
+    text: >
+      You fall asleep in the middle of the final and wake up to an empty room.
+      Sleep ran out.
+
+  fail_friends:
+    ending: true
+    title: "Party of One"
+    epitaph: "Ate cafeteria waffles alone."
+    text: >
+      Everyone stopped talking to you. Friendships ran out.

@@ -1,0 +1,325 @@
+id: shelf_life
+title: "Shelf Life"
+blurb: "A shift lead at a food plant finds a problem that would cost the company $30,000 to fix."
+cyber: false
+order: 6
+intro: >
+  You're the early-shift lead at Sunrise Fresh Foods, a plant that makes
+  pre-packed chicken salad kits for grocery stores across three states. You've
+  worked here four years. You like your team. Your manager, Rick, has been
+  under pressure from corporate all quarter.
+start: cooler
+
+stats:
+  safety: {name: Public Safety, start: 45, max: 100, fail: fail_safety}
+  job:    {name: Job Security,  start: 50, max: 100, fail: fail_job}
+  team:   {name: Team Trust,    start: 40, max: 100, fail: fail_team}
+
+events:
+  - id: cross_contamination
+    title: The New Guy
+    chance: 0.4
+    text: >
+      You see Devon, a new hire, using the same knife and board for raw chicken
+      and then for lettuce. He doesn't know any better.
+    choices:
+      - text: "Stop him, and walk him through the right way kindly."
+        outcome: "Devon became the most careful person on the line."
+        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Prevents illness and builds a better worker."
+          deontological: "Food safety rules exist for a reason."
+          virtue: "Patient teaching."
+        effects: {safety: 10, team: 5}
+      - text: "Chew him out in front of everyone."
+        outcome: "He learned the rule, and to hide his mistakes from you."
+        scores: {utilitarian: 0, deontological: 2, virtue: -2}
+        why:
+          utilitarian: "Fixed the problem, but made people afraid to ask questions."
+          deontological: "Enforced the rule."
+          virtue: "Harsh and humiliating."
+        effects: {safety: 5, team: -10}
+      - text: "Let it go this time. He's new."
+        outcome: "Twelve kits went out cross-contaminated."
+        scores: {utilitarian: -2, deontological: -2, virtue: -1}
+        why:
+          utilitarian: "Customers put at risk."
+          deontological: "Neglects your safety duty."
+          virtue: "Kind to him, careless toward customers."
+        effects: {safety: -15}
+
+  - id: promotion_hint
+    title: A Hint From Rick
+    chance: 0.35
+    text: >
+      Rick mentions an assistant manager job opening next month. "I need team
+      players," he says, looking right at you.
+    effects: {job: 5}
+
+  - id: overtime
+    title: Machine Down
+    chance: 0.3
+    text: >
+      The packing machine breaks. Everyone works two hours of overtime to catch
+      up, and nobody's happy about it.
+    effects: {team: -10}
+
+nodes:
+  cooler:
+    when: "Monday, 5:00 AM"
+    text: >
+      The walk-in cooler failed overnight. The temperature log shows it reached
+      52°F, well above the safe 41°F, for about six hours. Two thousand chicken
+      salad kits are scheduled to ship at 7 a.m. Rick says: "Just change the
+      log. It's probably fine."
+    choices:
+      - text: "Refuse. Hold the shipment and have the kits tested."
+        next: rick
+        outcome: "The test came back positive for bacteria growth. The kits were destroyed."
+        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Prevented an outbreak that could have sickened thousands."
+          deontological: "Falsifying safety records is illegal and wrong."
+          virtue: "Courage to say no to your boss."
+        effects: {job: -15, safety: 10}
+      - text: "Ship them, but write the real temperature in the log."
+        next: shipped
+        outcome: "The log was honest, but the food went out anyway."
+        scores: {utilitarian: -2, deontological: 0, virtue: -1}
+        why:
+          utilitarian: "Honest paperwork doesn't make spoiled food safe."
+          deontological: "You didn't lie, but you knowingly shipped unsafe food."
+          virtue: "A half-measure that protects you more than customers."
+        effects: {safety: -20}
+      - text: "Change the log like Rick said."
+        next: shipped
+        outcome: "The falsified log was found during the investigation."
+        scores: {utilitarian: -3, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Put thousands of customers at risk."
+          deontological: "Falsifying records is fraud."
+          virtue: "Dishonest and cowardly."
+        effects: {safety: -25, job: 5}
+
+  rick:
+    when: "Monday, 9:00 AM"
+    text: >
+      Rick is furious. The loss is $30,000, and he says corporate will want cuts,
+      maybe including Maya, a single mom on your team who works harder than
+      anyone.
+    choices:
+      - text: "Go over Rick's head and report the falsification request to Quality Assurance."
+        next: maya
+        outcome: "QA opened an investigation. Rick was put on notice."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Stops the next attempt at a cover-up."
+          deontological: "Reporting an instruction to break the law is your duty."
+          virtue: "Courage."
+        effects: {job: -10, safety: 10}
+      - text: "Suggest donating the kits to a food bank instead, so they aren't wasted."
+        next: maya
+        outcome: "QA stopped it. Unsafe food is unsafe for everyone, including hungry families."
+        scores: {utilitarian: -2, deontological: -2, virtue: -1}
+        why:
+          utilitarian: "Seems helpful, but would make vulnerable people sick."
+          deontological: "Gives others what you wouldn't eat yourself."
+          virtue: "Good intentions without good judgment."
+        effects: {safety: -10}
+      - text: "Apologize to Rick and drop it."
+        next: maya
+        outcome: "Rick calmed down. Nothing changed."
+        scores: {utilitarian: 0, deontological: 0, virtue: -1}
+        why:
+          utilitarian: "Kept the peace, but the underlying problem remains."
+          deontological: "You did your duty this morning; now you're staying quiet."
+          virtue: "Avoided conflict instead of addressing it."
+        effects: {job: 5}
+
+  maya:
+    when: "Wednesday, 2:00 PM"
+    text: >
+      You catch Maya putting expired-but-sealed packages into her bag. They were
+      headed for the dumpster. Company policy says this is theft and grounds for
+      firing. She says her kids have been eating ramen for a week.
+    choices:
+      - text: "Keep it between you, and propose an official program so staff can take safe, sealed leftovers."
+        next: inspector
+        outcome: "Corporate approved the program. Maya and others took food home legally."
+        scores: {utilitarian: 3, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "Fixes the problem for everyone and reduces waste."
+          deontological: "You didn't report a policy violation."
+          virtue: "Practical wisdom and compassion."
+        effects: {team: 15}
+      - text: "Report her as policy requires."
+        next: inspector
+        outcome: "Maya was fired. The team never trusted you the same way."
+        scores: {utilitarian: -2, deontological: 2, virtue: -2}
+        why:
+          utilitarian: "A family harmed over food that was going in the trash."
+          deontological: "The policy is clear and applies to everyone."
+          virtue: "Rule-bound without mercy."
+        effects: {team: -25, job: 5}
+      - text: "Pretend you didn't see anything."
+        next: inspector
+        outcome: "Maya kept doing it. Others started taking things that weren't expired."
+        scores: {utilitarian: 0, deontological: -1, virtue: 0}
+        why:
+          utilitarian: "Helped Maya, but the problem grew."
+          deontological: "You ignored the rules you're supposed to uphold."
+          virtue: "Kind, but avoided a real solution."
+        effects: {team: 5, job: -5}
+
+  inspector:
+    when: "Friday, 10:00 AM"
+    text: >
+      A state health inspector arrives for a surprise visit. She asks you
+      directly: "Any temperature problems this week?" Rick is standing right
+      behind her, staring at you.
+    choices:
+      - text: "Tell her everything, including Rick's request to change the log."
+        next: end_hero
+        outcome: "The inspector praised the plant's response, and Rick was let go."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Truth protects every future shipment."
+          deontological: "You owe the inspector honest answers."
+          virtue: "Courage with your boss watching."
+        effects: {job: -10, safety: 10}
+      - text: "Tell her about the cooler and the destroyed kits, but leave Rick out of it."
+        next: end_partial
+        outcome: "The plant passed inspection. Rick stayed."
+        scores: {utilitarian: 1, deontological: 1, virtue: 1}
+        why:
+          utilitarian: "Safety issue disclosed, but the root cause remains."
+          deontological: "Not a lie, but not the whole truth."
+          virtue: "Some courage, some caution."
+      - text: "\"Nope. All good this week.\""
+        next: end_small_lie
+        outcome: "The inspector checked the logs anyway. She found the gap."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "A lie that hurt the plant's credibility."
+          deontological: "Lying to a government inspector."
+          virtue: "Dishonest under pressure."
+        effects: {job: -20}
+
+  shipped:
+    when: "Thursday, 8:00 AM"
+    text: >
+      The kits went out Monday. This morning, a hospital in Reno reports 14
+      cases of food poisoning, all from people who ate Sunrise chicken salad.
+      Rick wants to wait for "official lab confirmation" before doing anything.
+    choices:
+      - text: "Call QA and demand an immediate recall, and tell them about the cooler."
+        next: hearing
+        outcome: "The recall pulled 1,800 kits off shelves before anyone else ate them."
+        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Every hour of delay meant more sick people."
+          deontological: "Your duty to the public outweighs loyalty to Rick."
+          virtue: "Courage to fix your own mistake."
+        effects: {safety: 25, job: -15}
+      - text: "Wait for lab confirmation like Rick says."
+        next: hearing
+        outcome: "Confirmation came three days later. 60 more people got sick."
+        scores: {utilitarian: -2, deontological: -1, virtue: -2}
+        why:
+          utilitarian: "Delay cost dozens of people their health."
+          deontological: "Following orders doesn't excuse a known risk."
+          virtue: "Avoided responsibility."
+        effects: {safety: -20}
+      - text: "Suggest blaming the chicken supplier."
+        next: hearing
+        outcome: "The supplier's records cleared them within a day."
+        scores: {utilitarian: -3, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Misdirected the investigation while people got sick."
+          deontological: "Falsely accusing an innocent party."
+          virtue: "Dishonest and unjust."
+        effects: {safety: -15, job: -10}
+
+  hearing:
+    when: "Three Weeks Later"
+    text: >
+      The state holds a hearing on the outbreak. You're asked under oath what
+      happened on Monday morning.
+    choices:
+      - text: "Tell the full truth, including your part and Rick's."
+        next: end_whistle
+        outcome: "Your honesty made the case, and limited your own penalty."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "The truth leads to real reforms."
+          deontological: "Honesty under oath is required."
+          virtue: "Owning your part."
+        effects: {job: -10}
+      - text: "Put all the blame on Rick. You were just following orders."
+        next: end_scapegoat
+        outcome: "Other workers' testimony showed you had a choice."
+        scores: {utilitarian: 0, deontological: -2, virtue: -2}
+        why:
+          utilitarian: "Some truth, but it twists the story."
+          deontological: "A half-truth under oath."
+          virtue: "Dodging responsibility."
+        effects: {job: -15}
+
+  end_hero:
+    ending: true
+    title: "Fresh Start"
+    text: >
+      Rick is let go. Corporate makes you acting shift manager, partly because
+      the inspector mentioned you by name. Your first change: anyone can stop
+      the line for a safety concern, no questions asked.
+
+  end_partial:
+    ending: true
+    title: "Half the Story"
+    text: >
+      The plant passes. No one got sick. But six months later, Rick asks another
+      shift lead to change a log, and that one says yes.
+
+  end_small_lie:
+    ending: true
+    title: "Caught in the Cooler"
+    text: >
+      The inspector finds the temperature gap in the logs. The plant is fined
+      for the lie more than for the cooler. You're written up.
+
+  end_whistle:
+    ending: true
+    title: "Testimony"
+    text: >
+      The plant pays a heavy fine and Rick faces charges. You lose your job, but
+      the state gives you a reduced penalty because you came forward. New rules
+      require automatic cooler alarms at every plant in the state.
+
+  end_scapegoat:
+    ending: true
+    title: "Just Following Orders"
+    text: >
+      The hearing finds both of you responsible. "I was told to" did not work as
+      a defense in the 1940s, and it doesn't work now.
+
+  fail_safety:
+    ending: true
+    title: "Outbreak"
+    epitaph: "It was probably fine. It wasn't."
+    text: >
+      Hundreds of people across three states get sick. The plant is shut down for
+      good. Public Safety ran out.
+
+  fail_job:
+    ending: true
+    title: "Pink Slip"
+    epitaph: "Clocked out for the last time."
+    text: >
+      You're fired. Job Security ran out.
+
+  fail_team:
+    ending: true
+    title: "Nobody Shows Up"
+    epitaph: "The line stopped. So did the loyalty."
+    text: >
+      Your whole shift requests transfers. Team Trust ran out.

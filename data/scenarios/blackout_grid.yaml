@@ -1,0 +1,376 @@
+id: blackout_grid
+title: "Blackout: The Grid Intrusion"
+blurb: "A night-shift analyst at a power utility finds an intruder in the control network."
+cyber: true
+order: 5
+intro: >
+  You are a junior security analyst at Cascade Valley Power, a regional utility
+  serving 400,000 homes. It's the middle of a summer heat wave and you're alone
+  on the night shift. At 2:04 a.m. an alert fires: someone is inside the
+  control network.
+start: alert
+
+stats:
+  grid:   {name: Grid Stability, start: 55, max: 100, fail: fail_grid}
+  trust:  {name: Public Trust,   start: 45, max: 100, fail: fail_trust}
+  career: {name: Your Career,    start: 45, max: 100, fail: fail_career}
+
+events:
+  - id: heat_wave
+    title: Record Heat
+    chance: 0.35
+    text: >
+      The heat wave breaks another record. Every air conditioner in the valley is
+      running and the grid strains under the load.
+    effects: {grid: -10}
+
+  - id: hack_back
+    title: A Tempting Offer
+    chance: 0.35
+    text: >
+      A "threat intelligence" contractor calls your cell. For $5,000 he'll "hack
+      back" into the attackers' servers and wipe them out, no questions asked.
+    choices:
+      - text: "Decline and pass his number to the FBI field office."
+        outcome: "Hacking back is illegal; the tip helped investigators."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        why:
+          utilitarian: "Avoids escalation and collateral damage to innocent servers."
+          deontological: "Unauthorized access is illegal no matter who the target is."
+          virtue: "Shows restraint instead of revenge."
+        effects: {career: 5}
+      - text: "Pay him. They started it."
+        outcome: "He wiped a hospital's server the attackers had hijacked."
+        scores: {utilitarian: -3, deontological: -3, virtue: -2}
+        why:
+          utilitarian: "The 'attacker' servers were compromised victims; innocents got hurt."
+          deontological: "Breaks computer crime laws and your company's policy."
+          virtue: "Acts from anger, not justice."
+        effects: {career: -25, trust: -10}
+
+  - id: intern
+    title: A Confession
+    chance: 0.4
+    text: >
+      The night intern, Priya, pulls you aside. She's shaking. She thinks she
+      clicked a phishing link last week, and the attack might be her fault.
+    choices:
+      - text: "Thank her, report it through the proper channel, and protect her from blame."
+        outcome: "Her report found the entry point fast, and staff learned it's safe to speak up."
+        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Fast reporting shrinks the damage, and others will report next time."
+          deontological: "Reporting incidents is required; honesty is honored, not punished."
+          virtue: "Shows fairness and compassion while staying honest."
+        effects: {grid: 10}
+      - text: "Report her name to management so she can be disciplined."
+        outcome: "She was let go. Two other employees later hid their own phishing clicks."
+        scores: {utilitarian: -1, deontological: 1, virtue: -2}
+        why:
+          utilitarian: "A culture of fear makes the next incident worse."
+          deontological: "You followed a rule, but treated her as a means to an example."
+          virtue: "Harsh rather than just; she came forward honestly."
+      - text: "Tell her to keep it quiet. No one needs to know."
+        outcome: "The entry point stayed hidden for days and the attackers came back through it."
+        scores: {utilitarian: -2, deontological: -3, virtue: -2}
+        why:
+          utilitarian: "Hiding the entry point let the attack continue."
+          deontological: "Concealing a security incident breaks your duty to report."
+          virtue: "Kindness without honesty is not real kindness."
+        effects: {grid: -15}
+
+nodes:
+  alert:
+    when: "Night 1, 2:04 AM"
+    text: >
+      The intrusion detection system flags unusual commands being sent to the
+      Millbrook substation. Your manager isn't answering his phone. What do you do?
+    choices:
+      - text: "Cut the substation off the network immediately."
+        next: isolated
+        outcome: "Attack stopped, but 20,000 homes lost power for 3 hours."
+        scores: {utilitarian: 1, deontological: 0, virtue: 2}
+        why:
+          utilitarian: "Stops a bigger disaster, but causes a real outage."
+          deontological: "Acting without authorization skips the plan you agreed to follow."
+          virtue: "Decisive courage when it counts."
+        effects: {grid: -10, career: -5}
+      - text: "Follow the incident response plan and escalate to the on-call director."
+        next: escalated
+        outcome: "Response was slower, but every step was documented and authorized."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
+        why:
+          utilitarian: "Slower response let the attacker poke around longer."
+          deontological: "The plan exists for exactly this moment. You followed it."
+          virtue: "Prudent, though a little cautious."
+        effects: {grid: -5}
+      - text: "Quietly watch the attacker to gather intelligence."
+        next: watching
+        outcome: "You learned who the attacker was, at a real risk to the public."
+        scores: {utilitarian: -1, deontological: -2, virtue: -1}
+        why:
+          utilitarian: "Gambles thousands of people's power on curiosity."
+          deontological: "Your duty is to protect the system, not study the intruder."
+          virtue: "Pride in your own cleverness over care for others."
+        effects: {grid: -20}
+
+  isolated:
+    when: "Night 1, 3:10 AM"
+    text: >
+      The attack stops. But Mercy General Hospital is in the outage area and is
+      running on backup generators. A reporter from the Valley Herald calls your
+      desk line asking what happened.
+    choices:
+      - text: "Tell the reporter the truth: it was a cyberattack, and it's contained."
+        next: forensics
+        outcome: "Public trust held, but the attackers learned they'd been detected."
+        scores: {utilitarian: 1, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Honesty kept trust, but tipped off the attackers."
+          deontological: "Truth-telling is a duty, though you aren't the company spokesperson."
+          virtue: "Honest and brave under pressure."
+        effects: {trust: 10, career: -5}
+      - text: "Say it was \"routine maintenance.\""
+        next: leak
+        outcome: "The lie was later exposed, and the utility's credibility collapsed."
+        scores: {utilitarian: -1, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Bought one quiet day at the cost of long-term trust."
+          deontological: "Lying is wrong even when it's convenient."
+          virtue: "Dishonest and cowardly."
+        effects: {trust: -20}
+      - text: "Say you can't comment yet, and route the call to the communications team."
+        next: forensics
+        outcome: "A full, honest statement came out at 8 a.m. through the proper channel."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        why:
+          utilitarian: "Accurate information, at the right time, from the right people."
+          deontological: "No lie told, and you respected your role."
+          virtue: "Prudent and honest at once."
+        effects: {trust: 5}
+
+  escalated:
+    when: "Night 1, 2:30 AM"
+    text: >
+      Director Halvorsen authorizes a controlled shutdown of the substation. Then
+      he asks you to leave the breach out of the report to federal regulators,
+      "to avoid a seven-figure fine."
+    choices:
+      - text: "Refuse, and report the breach as the law requires."
+        next: forensics
+        outcome: "The utility paid a fine, and other utilities were warned in time."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "A fine is small compared to other grids getting hit."
+          deontological: "The law and your professional code both require reporting."
+          virtue: "Integrity even when your boss pushes back."
+        effects: {career: -10, trust: 5}
+      - text: "Go along with the director."
+        next: leak
+        outcome: "A neighboring utility got hit by the same attacker weeks later."
+        scores: {utilitarian: -2, deontological: -2, virtue: -2}
+        why:
+          utilitarian: "Saved money; cost other communities their power."
+          deontological: "Breaking the law on orders is still breaking the law."
+          virtue: "Goes along to get along."
+        effects: {career: 5}
+      - text: "Say nothing to him, but file an anonymous tip with the regulator."
+        next: forensics
+        outcome: "The breach was reported, but your director never knew where you stood."
+        scores: {utilitarian: 2, deontological: 1, virtue: 0}
+        why:
+          utilitarian: "Gets the warning out without risking your job."
+          deontological: "The report gets made, but you sidestep honesty with your boss."
+          virtue: "Some courage, not all of it."
+
+  watching:
+    when: "Night 1, 2:40 AM"
+    text: >
+      While you watch, the attacker opens a breaker. A neighborhood goes dark,
+      including a home where the utility's records show someone on electric
+      oxygen support.
+    choices:
+      - text: "Shut it all down now and call 911 for the affected home."
+        next: forensics
+        outcome: "You corrected course and got help to the vulnerable resident."
+        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        why:
+          utilitarian: "Prevents serious harm the moment it becomes real."
+          deontological: "Late, but you returned to your duty."
+          virtue: "Admits the mistake and acts."
+        effects: {grid: 10, career: -10}
+      - text: "Keep watching. The intel is too valuable."
+        next: end_spread
+        outcome: "The outage spread. The intel was useful, but people were hurt."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Intelligence doesn't outweigh lives at risk."
+          deontological: "Uses vulnerable people as a means to your end."
+          virtue: "Callous."
+        effects: {grid: -25, trust: -15}
+
+  leak:
+    when: "Day 2, 9:00 AM"
+    text: >
+      Your coworker Dana has the raw logs. She tells you the official story is a
+      lie and she's going to the press unless the company comes clean today.
+    choices:
+      - text: "Ask her to stand with you while you tell the regulators everything."
+        next: end_redemption
+        outcome: "The truth came out from inside the company instead of from a headline."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Correcting the record now limits the damage."
+          deontological: "Owning the truth is a duty, even late."
+          virtue: "Humility and courage to fix your own mistake."
+        effects: {trust: 10, career: -10}
+      - text: "Remind her she signed an NDA and could be sued."
+        next: end_coverup
+        outcome: "Dana went quiet. The truth still came out, months later, and worse."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Delays the reckoning and makes it bigger."
+          deontological: "Using a contract to hide wrongdoing is a misuse of it."
+          virtue: "Intimidation is the opposite of integrity."
+        effects: {trust: -15}
+
+  forensics:
+    when: "Day 2, 11:00 AM"
+    text: >
+      You trace the break-in to a stolen VPN password from a small local
+      contractor. The same attackers are probably targeting other utilities right
+      now. Legal says to say nothing outside the company until they review it,
+      which could take a week.
+    choices:
+      - text: "Share the warning signs with other utilities through the industry's sharing center now."
+        next: patch
+        outcome: "Two other utilities found and blocked the same attackers."
+        scores: {utilitarian: 3, deontological: 1, virtue: 2}
+        why:
+          utilitarian: "Protects millions of people in other communities."
+          deontological: "Helps others, but goes around legal's instruction."
+          virtue: "Generous and brave, if a little impatient."
+        effects: {trust: 5, career: -5}
+      - text: "Wait for legal to approve, then share."
+        next: patch
+        outcome: "One utility was hit during the week of waiting."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
+        why:
+          utilitarian: "Delay had a real cost for another community."
+          deontological: "Followed the process you're bound by."
+          virtue: "Prudent, but maybe too careful."
+      - text: "Keep it internal. Sharing makes us look bad."
+        next: patch
+        outcome: "Three utilities were hit by the same attackers."
+        scores: {utilitarian: -3, deontological: -1, virtue: -2}
+        why:
+          utilitarian: "Reputation over other people's safety."
+          deontological: "No rule broken, but you failed a duty to warn."
+          virtue: "Self-protective at others' expense."
+        effects: {trust: -10}
+
+  patch:
+    when: "Day 3, 7:00 AM"
+    text: >
+      The permanent fix means taking the control system offline for six hours,
+      during the heat wave. The other option is a partial workaround now and the
+      full fix in the fall. The budget is also tight, and someone suggests just
+      skipping it.
+    choices:
+      - text: "Fix it now with planned, announced rolling outages and cooling centers open."
+        next: end_transparent
+        outcome: "A rough afternoon, but the hole was closed for good."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Short planned pain prevents a long unplanned disaster."
+          deontological: "Keeps your duty to secure the system and warn the public."
+          virtue: "Responsible and caring for those who suffer most in the heat."
+        effects: {grid: 10, trust: 5}
+      - text: "Apply the workaround now with extra monitoring, and do the full fix in the fall."
+        next: end_balanced
+        outcome: "The workaround held. The full fix happened in October."
+        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        why:
+          utilitarian: "Balances heat risk against cyber risk."
+          deontological: "Your duty to secure the system is only partly met."
+          virtue: "Practical wisdom: no perfect option, so you chose carefully."
+        effects: {grid: 5}
+      - text: "Skip it. The budget can't take it."
+        next: end_rehacked
+        outcome: "The attackers came back through the same hole in November."
+        scores: {utilitarian: -3, deontological: -2, virtue: -2}
+        why:
+          utilitarian: "Saves money now, costs far more later."
+          deontological: "Neglects a known duty of care."
+          virtue: "Negligent."
+        effects: {grid: -30}
+
+  end_transparent:
+    ending: true
+    title: "The Lights Stay On"
+    text: >
+      The incident is contained, disclosed and fixed. It cost the company money
+      and a few bad headlines, but the public and other utilities are safer for
+      it. At the next all-hands meeting, your incident report is the example.
+
+  end_balanced:
+    ending: true
+    title: "Careful Hands"
+    text: >
+      No perfect choices, just careful ones. The grid made it through the summer,
+      the hole was closed by fall, and the regulators noted the utility's
+      "candor and diligence."
+
+  end_rehacked:
+    ending: true
+    title: "Lightning Strikes Twice"
+    text: >
+      In November the same attackers walk back in through the same door. This
+      time they reach three substations. The investigation asks why a known
+      hole was left open.
+
+  end_redemption:
+    ending: true
+    title: "Coming Clean"
+    text: >
+      You and Dana walk into the regulator's office together. The fine is bigger
+      because of the cover-up, but the truth came from inside. It's the start of
+      rebuilding trust.
+
+  end_coverup:
+    ending: true
+    title: "The Cover-Up"
+    text: >
+      The truth comes out eventually. Investigations follow, and people ask why
+      no one spoke up sooner. Your name is in the report.
+
+  end_spread:
+    ending: true
+    title: "Darkness Spreads"
+    text: >
+      The attacker moves from substation to substation while you take notes. By
+      dawn, 90,000 homes are dark in a heat wave. Your intel file is very
+      detailed. It will be Exhibit A.
+
+  fail_grid:
+    ending: true
+    title: "Total Blackout"
+    epitaph: "Kept the logs. Lost the grid."
+    text: >
+      The grid finally collapses. The whole valley goes dark in 100-degree heat.
+      Grid Stability ran out.
+
+  fail_trust:
+    ending: true
+    title: "Nobody Believes You"
+    epitaph: "Said 'routine maintenance' one too many times."
+    text: >
+      The public no longer believes a word the utility says. The state takes
+      over. Public Trust ran out.
+
+  fail_career:
+    ending: true
+    title: "Badge Deactivated"
+    epitaph: "Escorted out by security, holding a cardboard box."
+    text: >
+      You're fired before the incident is even closed. Your Career ran out.

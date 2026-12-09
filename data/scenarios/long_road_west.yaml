@@ -1,0 +1,329 @@
+id: long_road_west
+title: "The Long Road West"
+blurb: "1848. You lead a wagon company 2,000 miles to Oregon. Not everyone will make it."
+cyber: false
+order: 3
+intro: >
+  Independence, Missouri, April 1848. Eleven families have elected you captain
+  of their wagon company. Ahead lie 2,000 miles of prairie, rivers and
+  mountains between you and Oregon's Willamette Valley. Every choice about
+  food, water and people is now yours to make.
+start: outfitting
+
+stats:
+  food:   {name: Food,          start: 60, max: 100, fail: fail_food}
+  health: {name: Party Health,  start: 55, max: 100, fail: fail_health}
+  morale: {name: Company Morale, start: 50, max: 100, fail: fail_morale}
+
+events:
+  - id: dysentery
+    title: Dysentery
+    chance: 0.35
+    text: >
+      Little Sarah Miller has dysentery. The company slows down to care for her.
+    effects: {health: -10}
+
+  - id: bison
+    title: A Bison Herd
+    chance: 0.4
+    text: >
+      A huge herd of bison crosses the trail ahead. Your hunters are eager.
+    choices:
+      - text: "Hunt only what the company can carry and eat."
+        outcome: "Fresh meat for a week, nothing wasted."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Feeds the company without wasting what other travelers and tribes depend on."
+          deontological: "Takes only what you need."
+          virtue: "Temperance."
+        effects: {food: 15}
+      - text: "Shoot as many as you can. Just for the sport of it."
+        outcome: "Dozens of carcasses left to rot. Plains tribes downstream went hungry that winter."
+        scores: {utilitarian: -2, deontological: -2, virtue: -3}
+        why:
+          utilitarian: "Waste that harms everyone who relies on the herd."
+          deontological: "Destroying what you don't need is wrong."
+          virtue: "Greed and cruelty."
+        effects: {food: 15, morale: -5}
+
+  - id: trade
+    title: Traders at the River
+    chance: 0.35
+    text: >
+      Shoshone traders offer fresh salmon in exchange for clothing and tools. One
+      of your men suggests trading them torn shirts and a broken axe, wrapped up
+      so they won't notice.
+    choices:
+      - text: "Trade fairly with good goods."
+        outcome: "Fair trade, and the traders told you where to find clean water ahead."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Good relationships help everyone on the trail."
+          deontological: "Honest dealing is owed to everyone."
+          virtue: "Honesty and respect."
+        effects: {food: 15, health: 5}
+      - text: "Go with the trick."
+        outcome: "The traders found out. The next company through got a much colder welcome."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Damaged trust that later travelers depend on."
+          deontological: "Fraud is wrong no matter who you trade with."
+          virtue: "Dishonest."
+        effects: {food: 15, morale: -10}
+
+nodes:
+  outfitting:
+    when: "April 1848, Independence"
+    text: >
+      The morning you leave, a young widow named Hannah Price asks to join your
+      company with her two small children. Her husband died of fever last week.
+      She has a wagon but very little food or money.
+    choices:
+      - text: "Welcome them in, and ask every family to share a little."
+        next: river
+        outcome: "Hannah's family made it, and she became the company's best cook."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "A small cost to many saves three lives."
+          deontological: "Helping those in need is a duty when you can."
+          virtue: "Generosity."
+        effects: {food: -10, morale: 5}
+      - text: "Let them join if Hannah earns her share by cooking and washing."
+        next: river
+        outcome: "Hannah worked from dawn to dark and her family made it."
+        scores: {utilitarian: 2, deontological: 1, virtue: 1}
+        why:
+          utilitarian: "Same lives saved, at no extra cost."
+          deontological: "Fair exchange, though it puts conditions on charity."
+          virtue: "Fair, but not especially kind."
+        effects: {food: -5}
+      - text: "Turn them away. You can't feed everyone."
+        next: river
+        outcome: "Hannah's family waited for a later company. You never learned what became of them."
+        scores: {utilitarian: -1, deontological: -1, virtue: -3}
+        why:
+          utilitarian: "Saved a little food at a big risk to three people."
+          deontological: "You had the means to help and chose not to."
+          virtue: "Hard-hearted."
+        effects: {morale: -10}
+
+  river:
+    when: "May 1848, Kansas River"
+    text: >
+      A Kaw family runs a ferry across the swollen Kansas River and charges a
+      fair toll. Some of your men grumble. One suggests fording the river
+      yourselves. Another suggests "borrowing" the ferry tonight while the family
+      sleeps.
+    choices:
+      - text: "Pay the toll."
+        next: cholera
+        outcome: "Everyone crossed safely, and the ferry family warned you about bad water ahead."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Safest crossing, plus useful advice."
+          deontological: "Paying people fairly for their work is owed."
+          virtue: "Honest and respectful."
+        effects: {food: -5}
+      - text: "Ford the river yourselves to save money."
+        next: cholera
+        outcome: "One wagon tipped over. You lost supplies, and a boy nearly drowned."
+        scores: {utilitarian: -2, deontological: 0, virtue: -1}
+        why:
+          utilitarian: "Risked lives to save a few dollars."
+          deontological: "No one wronged, but reckless with lives you're responsible for."
+          virtue: "Foolhardy, not brave."
+        effects: {health: -15, food: -10}
+      - text: "Take the ferry at night without paying."
+        next: cholera
+        outcome: "You got across. The Kaw family's livelihood took the loss."
+        scores: {utilitarian: -1, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Your gain is exactly their loss, plus broken trust."
+          deontological: "Theft."
+          virtue: "Dishonest."
+        effects: {morale: -10}
+
+  cholera:
+    when: "June 1848, Platte River"
+    text: >
+      Cholera strikes the Miller wagon. Two of them are very sick. Cholera spreads
+      through dirty water and kills quickly. Several families want to leave the
+      Millers behind and push on before it spreads.
+    choices:
+      - text: "Stay together. Camp the Millers' wagon apart, boil all water, and care for them."
+        next: theft
+        outcome: "You lost four days. Both Millers lived, and no one else got sick."
+        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Careful quarantine protected everyone and saved two lives."
+          deontological: "You don't abandon people in your care."
+          virtue: "Courage and compassion together."
+        effects: {food: -10, health: -5}
+      - text: "Leave the Millers some supplies and push on."
+        next: theft
+        outcome: "The company moved fast. A later company found the Millers' graves."
+        scores: {utilitarian: 0, deontological: -2, virtue: -2}
+        why:
+          utilitarian: "Protected the many, sacrificed the few."
+          deontological: "Abandoned people who trusted you."
+          virtue: "Fear over loyalty."
+        effects: {morale: -20, health: 5}
+      - text: "Put it to a company vote and follow the result."
+        next: theft
+        outcome: "The company voted to stay, barely. Both Millers lived."
+        scores: {utilitarian: 1, deontological: 1, virtue: 0}
+        why:
+          utilitarian: "It worked out, but it could have gone either way."
+          deontological: "A fair process, but some duties aren't up for a vote."
+          virtue: "Avoided the burden of leadership."
+        effects: {food: -10, morale: 5}
+
+  theft:
+    when: "July 1848, Fort Laramie"
+    text: >
+      Food has been disappearing at night. You catch Tom, a 14-year-old boy,
+      sneaking flour. His father drinks away their family's rations, and Tom's
+      little sister is hungry. Company rules say thieves lose their share of the
+      common stores.
+    choices:
+      - text: "Talk to Tom's father, have Tom work off the flour, and quietly see that his sister eats."
+        next: abandoned
+        outcome: "The father sobered up a little. Tom became your best scout."
+        scores: {utilitarian: 3, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "Fixes the real problem, and everyone is better off."
+          deontological: "Bends the rule, though justice is still served."
+          virtue: "Justice with mercy."
+        effects: {food: -5, morale: 5}
+      - text: "Enforce the rule. Tom's family loses their share of common stores."
+        next: abandoned
+        outcome: "Order kept. Tom's sister got sick from hunger."
+        scores: {utilitarian: -1, deontological: 3, virtue: -1}
+        why:
+          utilitarian: "Punishes the hungriest people for someone else's failing."
+          deontological: "The rule was clear and agreed to by everyone."
+          virtue: "Just to the letter, but without mercy."
+        effects: {health: -10, food: 5}
+      - text: "Look the other way and say nothing."
+        next: abandoned
+        outcome: "The thefts continued, and others started doing it too."
+        scores: {utilitarian: -1, deontological: -2, virtue: 0}
+        why:
+          utilitarian: "Solved nothing; trust broke down."
+          deontological: "You failed your duty as captain."
+          virtue: "Kind to Tom, but not brave enough to fix it."
+        effects: {food: -15, morale: -10}
+
+  abandoned:
+    when: "August 1848, Snake River"
+    text: >
+      Food is running low. You find an abandoned wagon full of flour, bacon and
+      coffee. A note is pinned to it: "Gone ahead for help with a broken axle.
+      Back in three days. — The Andersons."
+    choices:
+      - text: "Leave it untouched."
+        next: cutoff
+        outcome: "The Andersons came back to find their supplies safe."
+        scores: {utilitarian: 0, deontological: 3, virtue: 3}
+        why:
+          utilitarian: "Their survival matters as much as yours."
+          deontological: "It isn't yours to take."
+          virtue: "Honest even when hungry."
+        effects: {food: -5}
+      - text: "Take only what you truly need, and leave a note and money to pay for it."
+        next: cutoff
+        outcome: "The Andersons were annoyed but grateful for the payment and the honesty."
+        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        why:
+          utilitarian: "Helps your people without leaving the Andersons stranded."
+          deontological: "Not quite theft, but taking without asking."
+          virtue: "Honest about what you did."
+        effects: {food: 10}
+      - text: "Take everything."
+        next: cutoff
+        outcome: "Your company ate well. The Andersons came back to an empty wagon."
+        scores: {utilitarian: -2, deontological: -3, virtue: -3}
+        why:
+          utilitarian: "Your gain could cost the Andersons their lives."
+          deontological: "Theft."
+          virtue: "Greed."
+        effects: {food: 25, morale: -15}
+
+  cutoff:
+    when: "September 1848, Blue Mountains"
+    text: >
+      A guide named Meek offers to lead your company on a shortcut that saves
+      two weeks. You've heard rumors his last group got lost and many died.
+      Another wagon company camped nearby is about to hire him.
+    choices:
+      - text: "Stay on the known trail, and warn the other company about Meek."
+        next: end_oregon
+        outcome: "Both companies arrived safely. Meek was furious with you."
+        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Two companies saved instead of one."
+          deontological: "Honest warning to people in danger."
+          virtue: "Prudent and courageous."
+        effects: {food: -10}
+      - text: "Stay on the known trail, but mind your own business."
+        next: end_silent
+        outcome: "You arrived safely. The other company didn't."
+        scores: {utilitarian: -1, deontological: -1, virtue: -2}
+        why:
+          utilitarian: "Your silence cost lives you could have saved."
+          deontological: "Failed a duty to warn."
+          virtue: "Indifference."
+        effects: {food: -10}
+      - text: "Take the shortcut. Two weeks is two weeks of food."
+        next: end_lost
+        outcome: "Meek got lost. Your company wandered the desert for weeks."
+        scores: {utilitarian: -2, deontological: 0, virtue: -2}
+        why:
+          utilitarian: "Gambled every life on an unreliable guide."
+          deontological: "No rule broken, but reckless with lives you're responsible for."
+          virtue: "Impatience over wisdom."
+        effects: {health: -30, food: -20}
+
+  end_oregon:
+    ending: true
+    title: "You Have Reached Oregon"
+    text: >
+      In late October your wagons roll into the Willamette Valley, and right
+      behind you is the company you warned. Ten years later, a stranger stops
+      you in Oregon City to say his family is alive because you spoke up.
+
+  end_silent:
+    ending: true
+    title: "Safe, but Silent"
+    text: >
+      Your company reaches Oregon safely. In the spring you hear what happened to
+      the other company on Meek's shortcut. You knew, and you didn't say.
+
+  end_lost:
+    ending: true
+    title: "Lost on the Cutoff"
+    text: >
+      After weeks lost in the high desert, rescuers from The Dalles find your
+      company. Not everyone survives. The shortcut was three weeks longer.
+
+  fail_food:
+    ending: true
+    title: "You Have Starved"
+    epitaph: "Ate the last of the flour in Idaho."
+    text: >
+      The last flour sack is empty and winter is coming. Your company never
+      reaches Oregon. Food ran out.
+
+  fail_health:
+    ending: true
+    title: "You Have Died of Dysentery"
+    epitaph: "Should have boiled the water."
+    text: >
+      Sickness takes the company one wagon at a time. Party Health ran out.
+
+  fail_morale:
+    ending: true
+    title: "Mutiny on the Prairie"
+    epitaph: "Voted out of their own wagon company."
+    text: >
+      The company votes you out as captain and splits up. Company Morale ran out.
