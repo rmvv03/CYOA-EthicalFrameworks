@@ -75,6 +75,15 @@ def pick(prompt: str, options: list[str]) -> int:
     return n - 1
 
 
+def pick_shuffled(prompt: str, choices: list[dict]) -> int:
+    """Show story choices in a random order so players can't learn which slot each framework favors.
+
+    Returns the index in the original (file) order, which is what the engine and roadmap use.
+    """
+    order = random.sample(range(len(choices)), len(choices))
+    return order[pick(prompt, [choices[i]["text"] for i in order])]
+
+
 def fmt(points: int) -> str:
     return "0" if points == 0 else f"{points:+d}"
 
@@ -222,16 +231,20 @@ def play(state: GameState, frameworks: dict, name: str) -> None:
         if bar:
             console.print(bar)
         console.print(Panel(state.node["text"].strip(), border_style="white"))
-        idx = pick("What do you do?", [c["text"] for c in state.node["choices"]])
+        idx = pick_shuffled("What do you do?", state.node["choices"])
         show_changes(state, state.choose(idx))
 
         event = state.roll_event()
         if event:
             console.print()
-            console.print(Panel(event["text"].strip(), title=f"[bold red]⚠ {event.get('title', 'Trail Event')}[/]",
-                                border_style="red"))
+            console.print(Panel(
+                event["text"].strip(),
+                title=f"[bold red]⚠ RANDOM EVENT: {event.get('title', 'Something Unexpected')}[/]",
+                subtitle="[dim]Unexpected events can happen at random between stops[/]",
+                border_style="red",
+            ))
             if event.get("choices"):
-                e_idx = pick("What do you do?", [c["text"] for c in event["choices"]])
+                e_idx = pick_shuffled("What do you do?", event["choices"])
                 show_changes(state, state.resolve_event(event, e_idx))
             else:
                 show_changes(state, state.resolve_event(event))
@@ -257,7 +270,7 @@ def play(state: GameState, frameworks: dict, name: str) -> None:
 def show_roadmap(state: GameState, frameworks: dict, name: str) -> dict:
     console.rule("[bold]Your Roadmap: what happened, and what could have")
     for n, step in enumerate(state.history, 1):
-        label = "[red]Trail Event[/]" if step.event else (step.when or "")
+        label = "[red]Random Event[/]" if step.event else (step.when or "")
         console.print(f"\n[bold]Step {n}[/]  [dim]{label}[/]")
         console.print(Text(" ".join(step.prompt.split()), style="italic"))
         for i, c in enumerate(step.choices):

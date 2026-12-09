@@ -27,16 +27,34 @@ events:
     title: A Bison Herd
     chance: 0.4
     text: >
-      A huge herd of bison crosses the trail ahead. Your hunters are eager.
+      A huge herd of bison crosses the trail ahead. Your hunters are eager. Your
+      Pawnee guide, Running Elk, reminds you that when you hired him, you promised
+      not to hunt on Pawnee hunting grounds. You are on them now.
     choices:
-      - text: "Hunt only what the company can carry and eat."
-        outcome: "Fresh meat for a week, nothing wasted."
+      - text: "Hunt all the company can carry, and dry the extra meat to trade at Fort Laramie."
+        outcome: "Weeks of food, plus trade goods. Running Elk left the company that night."
+        scores: {utilitarian: 3, deontological: 0, virtue: 0}
+        why:
+          utilitarian: "Food for every family for weeks. That's lives saved later."
+          deontological: "You broke your word to Running Elk."
+          virtue: "Greedy, and careless with a promise."
+        effects: {food: 25, morale: -10}
+      - text: "Don't hunt. You gave your word."
+        outcome: "The hunters grumbled. Running Elk showed you a shortcut to good water."
+        scores: {utilitarian: 0, deontological: 3, virtue: 2}
+        why:
+          utilitarian: "Hungry families passed up food they badly needed."
+          deontological: "A promise is a promise, even when it's costly."
+          virtue: "Faithful, though stiff about it."
+        effects: {morale: -5, health: 5}
+      - text: "Ask Running Elk's permission to take just two animals for the company's immediate need, and accept his answer."
+        outcome: "He agreed, and showed your hunters how to use every part of the animal."
         scores: {utilitarian: 2, deontological: 2, virtue: 3}
         why:
-          utilitarian: "Feeds the company without wasting what other travelers and tribes depend on."
-          deontological: "Takes only what you need."
-          virtue: "Temperance."
-        effects: {food: 15}
+          utilitarian: "Some food, and you kept a valuable guide."
+          deontological: "You asked to change the promise instead of breaking it."
+          virtue: "Temperance and respect."
+        effects: {food: 10, morale: 5}
       - text: "Shoot as many as you can. Just for the sport of it."
         outcome: "Dozens of carcasses left to rot. Plains tribes downstream went hungry that winter."
         scores: {utilitarian: -2, deontological: -2, virtue: -3}
@@ -77,26 +95,36 @@ nodes:
     text: >
       The morning you leave, a young widow named Hannah Price asks to join your
       company with her two small children. Her husband died of fever last week.
-      She has a wagon but very little food or money.
+      She has a wagon but very little food or money. The families elected you to
+      manage the company's shared supplies, not to give them away.
     choices:
-      - text: "Welcome them in, and ask every family to share a little."
+      - text: "Welcome them in, and tell every family they'll share a little."
         next: river
-        outcome: "Hannah's family made it, and she became the company's best cook."
-        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        outcome: "Hannah's family made it. A few families grumbled that you never asked them."
+        scores: {utilitarian: 3, deontological: 1, virtue: 2}
         why:
           utilitarian: "A small cost to many saves three lives."
-          deontological: "Helping those in need is a duty when you can."
-          virtue: "Generosity."
-        effects: {food: -10, morale: 5}
-      - text: "Let them join if Hannah earns her share by cooking and washing."
+          deontological: "You gave away other people's food without their consent."
+          virtue: "Generous, though with other people's flour."
+        effects: {food: -10, morale: -5}
+      - text: "Put it to the families. It's their food, so it's their decision."
         next: river
-        outcome: "Hannah worked from dawn to dark and her family made it."
-        scores: {utilitarian: 2, deontological: 1, virtue: 1}
+        outcome: "The vote was close. Hannah's family was let in, and everyone owned the choice."
+        scores: {utilitarian: 1, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Same lives saved, at no extra cost."
-          deontological: "Fair exchange, though it puts conditions on charity."
-          virtue: "Fair, but not especially kind."
-        effects: {food: -5}
+          utilitarian: "It worked, but it could have gone the other way."
+          deontological: "You respected that the supplies belong to the families."
+          virtue: "Fair, but you hid behind a vote instead of leading."
+        effects: {food: -10, morale: 5}
+      - text: "Feed Hannah's family from your own family's wagon instead of the common stores."
+        next: river
+        outcome: "Your own family ate lean all the way to Oregon. Hannah became the company's best cook."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Three lives saved, but your own family went hungry."
+          deontological: "Charity from what's yours to give."
+          virtue: "Generosity that costs you something is the real thing."
+        effects: {health: -5, morale: 10}
       - text: "Turn them away. You can't feed everyone."
         next: river
         outcome: "Hannah's family waited for a later company. You never learned what became of them."
@@ -111,28 +139,37 @@ nodes:
     when: "May 1848, Kansas River"
     text: >
       A Kaw family runs a ferry across the swollen Kansas River and charges a
-      fair toll. Some of your men grumble. One suggests fording the river
-      yourselves. Another suggests "borrowing" the ferry tonight while the family
-      sleeps.
+      fair toll. The toll for every wagon, person and ox would use up a lot of the
+      money you were saving for food at Fort Laramie. One man suggests "borrowing"
+      the ferry tonight while the family sleeps.
     choices:
-      - text: "Pay the toll."
+      - text: "Pay the full toll for everyone."
         next: cholera
-        outcome: "Everyone crossed safely, and the ferry family warned you about bad water ahead."
-        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        outcome: "Everyone crossed safely. Food money is tight now."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Safest crossing, plus useful advice."
+          utilitarian: "Safe, but you'll have less food in the mountains."
           deontological: "Paying people fairly for their work is owed."
           virtue: "Honest and respectful."
-        effects: {food: -5}
-      - text: "Ford the river yourselves to save money."
+        effects: {food: -10}
+      - text: "Pay for the women, children and wagons to ride the ferry. The men swim the oxen across."
         next: cholera
-        outcome: "One wagon tipped over. You lost supplies, and a boy nearly drowned."
-        scores: {utilitarian: -2, deontological: 0, virtue: -1}
+        outcome: "Half the toll. The men came out freezing, but every ox made it."
+        scores: {utilitarian: 3, deontological: 2, virtue: 1}
         why:
-          utilitarian: "Risked lives to save a few dollars."
-          deontological: "No one wronged, but reckless with lives you're responsible for."
-          virtue: "Foolhardy, not brave."
-        effects: {health: -15, food: -10}
+          utilitarian: "The most safety for the least cost."
+          deontological: "You paid for what you used. Nothing wrong there."
+          virtue: "Clever, but you gambled with the men's health to save money."
+        effects: {food: -5, health: -5}
+      - text: "Pay the toll, then sit down with the Kaw family and ask about the trail ahead, treating them as guides, not just ferrymen."
+        next: cholera
+        outcome: "They warned you which springs along the Platte carry sickness. You spent an extra day listening."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Good advice, but a full toll and a lost day."
+          deontological: "Fair payment, as owed."
+          virtue: "Humility and respect for people who know this land."
+        effects: {food: -10, health: 10}
       - text: "Take the ferry at night without paying."
         next: cholera
         outcome: "You got across. The Kaw family's livelihood took the loss."
@@ -147,18 +184,37 @@ nodes:
     when: "June 1848, Platte River"
     text: >
       Cholera strikes the Miller wagon. Two of them are very sick. Cholera spreads
-      through dirty water and kills quickly. Several families want to leave the
-      Millers behind and push on before it spreads.
+      through dirty water and kills quickly. If the company waits for the Millers,
+      it risks reaching the mountains in snow. When they elected you, you promised
+      every family you would keep the company together.
     choices:
-      - text: "Stay together. Camp the Millers' wagon apart, boil all water, and care for them."
+      - text: "Keep your promise. The whole company stays together, camps the Millers apart, and boils all water."
         next: theft
-        outcome: "You lost four days. Both Millers lived, and no one else got sick."
-        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        outcome: "You lost five days. Both Millers lived. The company would race the snow later."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Careful quarantine protected everyone and saved two lives."
-          deontological: "You don't abandon people in your care."
-          virtue: "Courage and compassion together."
+          utilitarian: "Two lives saved, but forty people now risk the mountains in snow."
+          deontological: "You gave your word, and you kept it."
+          virtue: "Loyal, though you made everyone carry the cost."
         effects: {food: -10, health: -5}
+      - text: "Ask one healthy family to stay with the Millers, with extra supplies, while the rest push on."
+        next: theft
+        outcome: "The company kept its pace. The Millers and the Bakers caught up two weeks later."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
+        why:
+          utilitarian: "Everyone gets the best odds: the sick get care, the many keep moving."
+          deontological: "You broke your promise to keep the company together."
+          virtue: "Sensible, but you asked someone else to take the risk."
+        effects: {food: -5, morale: -5}
+      - text: "Stay behind with the Millers yourself, and send the company ahead under your second-in-command."
+        next: theft
+        outcome: "You nursed the Millers for a week. Both lived. You rode hard to catch up."
+        scores: {utilitarian: 2, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "Good odds for everyone, but the company traveled without its captain."
+          deontological: "You left the people who elected you to lead them."
+          virtue: "Courage and compassion: you took the risk yourself."
+        effects: {health: -10, morale: 10}
       - text: "Leave the Millers some supplies and push on."
         next: theft
         outcome: "The company moved fast. A later company found the Millers' graves."
@@ -168,15 +224,6 @@ nodes:
           deontological: "Abandoned people who trusted you."
           virtue: "Fear over loyalty."
         effects: {morale: -20, health: 5}
-      - text: "Put it to a company vote and follow the result."
-        next: theft
-        outcome: "The company voted to stay, barely. Both Millers lived."
-        scores: {utilitarian: 1, deontological: 1, virtue: 0}
-        why:
-          utilitarian: "It worked out, but it could have gone either way."
-          deontological: "A fair process, but some duties aren't up for a vote."
-          virtue: "Avoided the burden of leadership."
-        effects: {food: -10, morale: 5}
 
   theft:
     when: "July 1848, Fort Laramie"
@@ -186,15 +233,6 @@ nodes:
       little sister is hungry. Company rules say thieves lose their share of the
       common stores.
     choices:
-      - text: "Talk to Tom's father, have Tom work off the flour, and quietly see that his sister eats."
-        next: abandoned
-        outcome: "The father sobered up a little. Tom became your best scout."
-        scores: {utilitarian: 3, deontological: 1, virtue: 3}
-        why:
-          utilitarian: "Fixes the real problem, and everyone is better off."
-          deontological: "Bends the rule, though justice is still served."
-          virtue: "Justice with mercy."
-        effects: {food: -5, morale: 5}
       - text: "Enforce the rule. Tom's family loses their share of common stores."
         next: abandoned
         outcome: "Order kept. Tom's sister got sick from hunger."
@@ -204,6 +242,24 @@ nodes:
           deontological: "The rule was clear and agreed to by everyone."
           virtue: "Just to the letter, but without mercy."
         effects: {health: -10, food: 5}
+      - text: "Say nothing about the theft, but quietly start handing Tom's family's rations to his mother instead of his father."
+        next: abandoned
+        outcome: "The children ate. The thefts stopped. Nobody ever knew why."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
+        why:
+          utilitarian: "Fixes the real problem, and everyone is better off."
+          deontological: "A rule everyone agreed to was quietly ignored."
+          virtue: "Kind and clever, but you avoided confronting anyone."
+        effects: {morale: 5}
+      - text: "Confront Tom's father face to face, have Tom work off the flour, and see that his sister eats."
+        next: abandoned
+        outcome: "The father was ashamed and sobered up a little. Tom became your best scout."
+        scores: {utilitarian: 2, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "Good result, but the confrontation could have split the company."
+          deontological: "Bends the rule, though Tom still answered for it."
+          virtue: "Justice with mercy, and the courage to face the real culprit."
+        effects: {food: -5, morale: 5}
       - text: "Look the other way and say nothing."
         next: abandoned
         outcome: "The thefts continued, and others started doing it too."
@@ -223,22 +279,31 @@ nodes:
     choices:
       - text: "Leave it untouched."
         next: cutoff
-        outcome: "The Andersons came back to find their supplies safe."
-        scores: {utilitarian: 0, deontological: 3, virtue: 3}
+        outcome: "The Andersons came back to find their supplies safe. Your children went to bed hungry."
+        scores: {utilitarian: 0, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Their survival matters as much as yours."
+          utilitarian: "Your hungry families matter as much as the Andersons."
           deontological: "It isn't yours to take."
           virtue: "Honest even when hungry."
         effects: {food: -5}
       - text: "Take only what you truly need, and leave a note and money to pay for it."
         next: cutoff
-        outcome: "The Andersons were annoyed but grateful for the payment and the honesty."
-        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        outcome: "Your company ate. The Andersons were annoyed but grateful for the payment and the honesty."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
         why:
-          utilitarian: "Helps your people without leaving the Andersons stranded."
+          utilitarian: "Feeds your people without leaving the Andersons stranded."
           deontological: "Not quite theft, but taking without asking."
-          virtue: "Honest about what you did."
+          virtue: "Honest about it, but you helped yourself first."
         effects: {food: 10}
+      - text: "Leave the food, and send two riders ahead to find the Andersons and help them fix the axle."
+        next: cutoff
+        outcome: "Your riders found them a day's ride ahead. The Andersons shared their bacon with your company."
+        scores: {utilitarian: 1, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Helpful, but two riders and two days were a real cost."
+          deontological: "Their property stayed theirs."
+          virtue: "Generous to strangers when you're hungry yourself."
+        effects: {food: -5, morale: 10}
       - text: "Take everything."
         next: cutoff
         outcome: "Your company ate well. The Andersons came back to an empty wagon."
@@ -253,18 +318,37 @@ nodes:
     when: "September 1848, Blue Mountains"
     text: >
       A guide named Meek offers to lead your company on a shortcut that saves
-      two weeks. You've heard rumors his last group got lost and many died.
-      Another wagon company camped nearby is about to hire him.
+      two weeks. You've heard rumors that his last group got lost and many died,
+      but you don't know if they're true. Another wagon company camped nearby is
+      about to hire him.
     choices:
-      - text: "Stay on the known trail, and warn the other company about Meek."
+      - text: "Stay on the known trail, and convince the other company to come too, making the rumors sound more certain than they are."
         next: end_oregon
-        outcome: "Both companies arrived safely. Meek was furious with you."
-        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        outcome: "Both companies arrived safely. Meek's name was mud in Oregon City."
+        scores: {utilitarian: 3, deontological: -2, virtue: 0}
         why:
           utilitarian: "Two companies saved instead of one."
-          deontological: "Honest warning to people in danger."
-          virtue: "Prudent and courageous."
+          deontological: "You lied about what you knew."
+          virtue: "Caring, but dishonest."
         effects: {food: -10}
+      - text: "Stay on the known trail, and tell the other company exactly what you've heard, including that it's only rumor."
+        next: end_oregon
+        outcome: "They argued all night, then decided to follow you. Both companies arrived safely."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
+        why:
+          utilitarian: "It worked, but they almost hired him anyway."
+          deontological: "An honest warning, no more and no less."
+          virtue: "Truthful and caring."
+        effects: {food: -10}
+      - text: "Ask Meek about his last group yourself, in front of both companies, and let everyone judge his answer."
+        next: end_oregon
+        outcome: "Meek stumbled over his answers. Nobody hired him. He was furious with you."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Good result, but it could have turned into a fight."
+          deontological: "Fair to Meek and honest with everyone."
+          virtue: "Courage to ask the hard question to someone's face."
+        effects: {food: -10, morale: 5}
       - text: "Stay on the known trail, but mind your own business."
         next: end_silent
         outcome: "You arrived safely. The other company didn't."

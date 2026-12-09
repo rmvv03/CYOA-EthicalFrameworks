@@ -20,25 +20,35 @@ events:
     title: The New Guy
     chance: 0.4
     text: >
-      You see Devon, a new hire, using the same knife and board for raw chicken
-      and then for lettuce. He doesn't know any better.
+      You see Devon, a new hire in his first week, using the same knife and board
+      for raw chicken and then for lettuce. He doesn't know any better. Food
+      safety rules say every cross-contamination must be logged, which puts a
+      write-up in the worker's file.
     choices:
-      - text: "Stop him, and walk him through the right way kindly."
-        outcome: "Devon became the most careful person on the line."
-        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+      - text: "Stop him, pull everything he touched, and log it as the rules require."
+        outcome: "The batch was safe. Devon's file now has a write-up in week one."
+        scores: {utilitarian: 2, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Prevents illness and builds a better worker."
-          deontological: "Food safety rules exist for a reason."
-          virtue: "Patient teaching."
+          utilitarian: "Safe food, but a new worker now dreads making mistakes."
+          deontological: "The rule says log it. You did."
+          virtue: "Correct, but cold to someone who didn't know better."
+        effects: {safety: 10, team: -5}
+      - text: "Stop him and throw out what he cut, but skip the log so he doesn't get written up."
+        outcome: "Safe food, no write-up. Devon was grateful."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
+        why:
+          utilitarian: "Same safety, no harm to Devon."
+          deontological: "Skipping a required safety log."
+          virtue: "Kind, but you bent the truth to do it."
         effects: {safety: 10, team: 5}
-      - text: "Chew him out in front of everyone."
-        outcome: "He learned the rule, and to hide his mistakes from you."
-        scores: {utilitarian: 0, deontological: 2, virtue: -2}
+      - text: "Stop him, show him the right way kindly, then have him help you clean up and fill out the log himself."
+        outcome: "Devon logged it himself, and became the most careful person on the line."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
         why:
-          utilitarian: "Fixed the problem, but made people afraid to ask questions."
-          deontological: "Enforced the rule."
-          virtue: "Harsh and humiliating."
-        effects: {safety: 5, team: -10}
+          utilitarian: "Safe food and a better worker, though it slowed the line."
+          deontological: "The log got filled out properly."
+          virtue: "Patient teaching. He learned to own his mistakes."
+        effects: {safety: 10, team: 5}
       - text: "Let it go this time. He's new."
         outcome: "Twelve kits went out cross-contaminated."
         scores: {utilitarian: -2, deontological: -2, virtue: -1}
@@ -70,27 +80,37 @@ nodes:
     text: >
       The walk-in cooler failed overnight. The temperature log shows it reached
       52°F, well above the safe 41°F, for about six hours. Two thousand chicken
-      salad kits are scheduled to ship at 7 a.m. Rick says: "Just change the
-      log. It's probably fine."
+      salad kits are scheduled to ship at 7 a.m. Food safety rules say anything
+      held above 41°F for more than four hours must be destroyed. Rick says:
+      "Just change the log. It's probably fine."
     choices:
-      - text: "Refuse. Hold the shipment and have the kits tested."
+      - text: "Refuse to change the log, and destroy all 2,000 kits as the rules require."
         next: rick
-        outcome: "The test came back positive for bacteria growth. The kits were destroyed."
-        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        outcome: "The kits went in the dumpster. Two grocery chains had empty shelves for a day."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Prevented an outbreak that could have sickened thousands."
-          deontological: "Falsifying safety records is illegal and wrong."
-          virtue: "Courage to say no to your boss."
+          utilitarian: "Safe, but you threw away food without knowing if it was bad."
+          deontological: "The rule is clear, and falsifying records is never allowed."
+          virtue: "Firm and honest, though you didn't talk to Rick at all."
         effects: {job: -15, safety: 10}
-      - text: "Ship them, but write the real temperature in the log."
-        next: shipped
-        outcome: "The log was honest, but the food went out anyway."
-        scores: {utilitarian: -2, deontological: 0, virtue: -1}
+      - text: "Refuse to change the log, but hold the kits and have samples lab-tested. Ship only if they pass."
+        next: rick
+        outcome: "The samples showed bacteria growth. The kits were destroyed a day later, with proof."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
         why:
-          utilitarian: "Honest paperwork doesn't make spoiled food safe."
-          deontological: "You didn't lie, but you knowingly shipped unsafe food."
-          virtue: "A half-measure that protects you more than customers."
-        effects: {safety: -20}
+          utilitarian: "If they'd been safe, 2,000 meals would have been saved. Testing was the smart bet."
+          deontological: "The rule says destroy, not test. You substituted your own judgment."
+          virtue: "Careful, but you were looking for a way to avoid the hard call."
+        effects: {job: -10, safety: 5}
+      - text: "Tell Rick to his face you won't sign a false log, then offer to call corporate with him so he doesn't face it alone."
+        next: rick
+        outcome: "Rick was stunned, then agreed. The kits were destroyed, and he made the call with you beside him."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Safe outcome, and a manager who might do better next time."
+          deontological: "The rule was followed, though you spent time persuading instead of acting."
+          virtue: "Courage and loyalty together: you refused him without abandoning him."
+        effects: {job: -5, safety: 10, team: 5}
       - text: "Change the log like Rick said."
         next: shipped
         outcome: "The falsified log was found during the investigation."
@@ -106,17 +126,36 @@ nodes:
     text: >
       Rick is furious. The loss is $30,000, and he says corporate will want cuts,
       maybe including Maya, a single mom on your team who works harder than
-      anyone.
+      anyone. The safety policy says any request to falsify a record must be
+      reported to Quality Assurance.
     choices:
-      - text: "Go over Rick's head and report the falsification request to Quality Assurance."
+      - text: "Report Rick's request to Quality Assurance, as the policy requires."
         next: maya
-        outcome: "QA opened an investigation. Rick was put on notice."
-        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        outcome: "QA opened an investigation. Rick was put on notice and stopped speaking to you."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Stops the next attempt at a cover-up."
+          utilitarian: "Stops the next cover-up, but the shift is now a cold war."
           deontological: "Reporting an instruction to break the law is your duty."
-          virtue: "Courage."
+          virtue: "Courage, but you went around him without a word."
         effects: {job: -10, safety: 10}
+      - text: "Don't report him. Instead, use this scare to get Rick to approve automatic cooler alarms."
+        next: maya
+        outcome: "Alarms went in that week. The cooler never failed silently again."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
+        why:
+          utilitarian: "Fixes the real problem, the broken cooler, for every future shipment."
+          deontological: "You hid a request to falsify records that policy says you must report."
+          virtue: "Practical, but you let a serious wrong slide."
+        effects: {safety: 10, job: 5}
+      - text: "Tell Rick you're going to QA this afternoon, and invite him to come with you and tell them himself."
+        next: maya
+        outcome: "Rick went with you. QA noted that he reported himself."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Same result, if he actually shows up."
+          deontological: "The report got made, a few hours late."
+          virtue: "Honest and fair, and you gave him the chance to own it."
+        effects: {safety: 5, team: 5}
       - text: "Suggest donating the kits to a food bank instead, so they aren't wasted."
         next: maya
         outcome: "QA stopped it. Unsafe food is unsafe for everyone, including hungry families."
@@ -126,15 +165,6 @@ nodes:
           deontological: "Gives others what you wouldn't eat yourself."
           virtue: "Good intentions without good judgment."
         effects: {safety: -10}
-      - text: "Apologize to Rick and drop it."
-        next: maya
-        outcome: "Rick calmed down. Nothing changed."
-        scores: {utilitarian: 0, deontological: 0, virtue: -1}
-        why:
-          utilitarian: "Kept the peace, but the underlying problem remains."
-          deontological: "You did your duty this morning; now you're staying quiet."
-          virtue: "Avoided conflict instead of addressing it."
-        effects: {job: 5}
 
   maya:
     when: "Wednesday, 2:00 PM"
@@ -143,24 +173,33 @@ nodes:
       headed for the dumpster. Company policy says this is theft and grounds for
       firing. She says her kids have been eating ramen for a week.
     choices:
-      - text: "Keep it between you, and propose an official program so staff can take safe, sealed leftovers."
-        next: inspector
-        outcome: "Corporate approved the program. Maya and others took food home legally."
-        scores: {utilitarian: 3, deontological: 1, virtue: 3}
-        why:
-          utilitarian: "Fixes the problem for everyone and reduces waste."
-          deontological: "You didn't report a policy violation."
-          virtue: "Practical wisdom and compassion."
-        effects: {team: 15}
       - text: "Report her as policy requires."
         next: inspector
         outcome: "Maya was fired. The team never trusted you the same way."
-        scores: {utilitarian: -2, deontological: 2, virtue: -2}
+        scores: {utilitarian: -2, deontological: 3, virtue: -2}
         why:
           utilitarian: "A family harmed over food that was going in the trash."
           deontological: "The policy is clear and applies to everyone."
           virtue: "Rule-bound without mercy."
         effects: {team: -25, job: 5}
+      - text: "Keep it between you, and propose an official program so staff can take safe, sealed leftovers."
+        next: inspector
+        outcome: "Corporate approved the program. Maya and others took food home legally."
+        scores: {utilitarian: 3, deontological: 1, virtue: 2}
+        why:
+          utilitarian: "Fixes the problem for everyone and reduces waste."
+          deontological: "You didn't report a policy violation."
+          virtue: "Practical wisdom, though you never talked to Maya about it."
+        effects: {team: 15}
+      - text: "Talk to Maya privately: tell her it has to stop, share some of your own groceries this week, and help her apply to the plant's hardship fund."
+        next: inspector
+        outcome: "Maya cried, put the packages back, and got $400 from the hardship fund."
+        scores: {utilitarian: 2, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "Helps Maya, but nothing changes for anyone else."
+          deontological: "You still didn't report a policy violation."
+          virtue: "Honest with her, and generous from your own pocket."
+        effects: {team: 10}
       - text: "Pretend you didn't see anything."
         next: inspector
         outcome: "Maya kept doing it. Others started taking things that weren't expired."
@@ -176,25 +215,36 @@ nodes:
     text: >
       A state health inspector arrives for a surprise visit. She asks you
       directly: "Any temperature problems this week?" Rick is standing right
-      behind her, staring at you.
+      behind her, staring at you. If she learns about the falsification request,
+      she may shut the plant down for days while she investigates, and 200
+      workers would go unpaid.
     choices:
       - text: "Tell her everything, including Rick's request to change the log."
         next: end_hero
-        outcome: "The inspector praised the plant's response, and Rick was let go."
-        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        outcome: "The plant was closed for three days. Rick was let go."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Truth protects every future shipment."
-          deontological: "You owe the inspector honest answers."
+          utilitarian: "The truth came out, but 200 people lost three days' pay."
+          deontological: "You owe a government inspector complete, honest answers."
           virtue: "Courage with your boss watching."
         effects: {job: -10, safety: 10}
-      - text: "Tell her about the cooler and the destroyed kits, but leave Rick out of it."
+      - text: "Tell her about the cooler and the destroyed kits, but leave Rick out of it. QA is already handling him."
         next: end_partial
-        outcome: "The plant passed inspection. Rick stayed."
-        scores: {utilitarian: 1, deontological: 1, virtue: 1}
+        outcome: "The plant passed inspection and stayed open. Rick stayed too."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
         why:
-          utilitarian: "Safety issue disclosed, but the root cause remains."
+          utilitarian: "The food was safe, QA has Rick, and 200 people kept working."
           deontological: "Not a lie, but not the whole truth."
-          virtue: "Some courage, some caution."
+          virtue: "Careful, maybe too careful."
+      - text: "Answer her fully about the cooler, then turn to Rick and say, \"I think you should tell her the rest yourself.\""
+        next: end_hero
+        outcome: "Rick told her. The inspector noted his honesty, and the plant closed for one day, not three."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "A shorter shutdown, but it all hinged on Rick."
+          deontological: "The full truth came out, just not all from you."
+          virtue: "Courage and fairness: you gave him the chance to be honest."
+        effects: {safety: 10, team: 5}
       - text: "\"Nope. All good this week.\""
         next: end_small_lie
         outcome: "The inspector checked the logs anyway. She found the gap."
@@ -211,16 +261,35 @@ nodes:
       The kits went out Monday. This morning, a hospital in Reno reports 14
       cases of food poisoning, all from people who ate Sunrise chicken salad.
       Rick wants to wait for "official lab confirmation" before doing anything.
+      You know about the falsified log, because you're the one who changed it.
     choices:
-      - text: "Call QA and demand an immediate recall, and tell them about the cooler."
+      - text: "Report it to the state health department yourself, as the law requires, including the falsified log."
         next: hearing
-        outcome: "The recall pulled 1,800 kits off shelves before anyone else ate them."
-        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        outcome: "The state ordered a recall by noon. Your confession was in the first report."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Every hour of delay meant more sick people."
-          deontological: "Your duty to the public outweighs loyalty to Rick."
-          virtue: "Courage to fix your own mistake."
-        effects: {safety: 25, job: -15}
+          utilitarian: "A fast recall, but going straight to the state took a few extra hours."
+          deontological: "The law requires reporting, and the whole truth."
+          virtue: "Owning your mistake, though you went around everyone."
+        effects: {safety: 20, job: -20}
+      - text: "Call QA and push for an immediate recall right now. Deal with the log question once the food is off the shelves."
+        next: hearing
+        outcome: "The recall pulled 1,800 kits off shelves within two hours."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
+        why:
+          utilitarian: "Fastest way to stop more people from getting sick."
+          deontological: "You're still hiding the falsified log."
+          virtue: "Quick, but you're putting off owning what you did."
+        effects: {safety: 25, job: -5}
+      - text: "Tell Rick you're both going to own this, then call QA together and confess the log."
+        next: hearing
+        outcome: "Rick agreed after ten minutes. The recall started before lunch."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Fast recall, though persuading Rick cost a little time."
+          deontological: "The truth came out to QA, if not to the state directly."
+          virtue: "Courage to own your part, and to ask Rick to own his."
+        effects: {safety: 20, job: -10}
       - text: "Wait for lab confirmation like Rick says."
         next: hearing
         outcome: "Confirmation came three days later. 60 more people got sick."

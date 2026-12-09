@@ -20,16 +20,33 @@ events:
     chance: 0.35
     text: >
       Your friend Marcus texts: "Sleeping in. Can you sign me in for the review
-      session? Attendance is 5% of the grade lol."
+      session? Attendance is 5% of the grade lol." The session starts in ten
+      minutes.
     choices:
-      - text: "\"Sorry, can't do that. I'll send you my notes though.\""
-        outcome: "Marcus was annoyed for an hour, then grateful for the notes."
-        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+      - text: "\"Sorry, can't do that. Signing for you is lying to the professor.\""
+        outcome: "Marcus lost the attendance points and was annoyed with you all day."
+        scores: {utilitarian: 1, deontological: 3, virtue: 1}
         why:
-          utilitarian: "He still got the material without the risk of getting caught."
-          deontological: "Signing for someone is lying to the professor."
-          virtue: "Honest, but still a good friend."
+          utilitarian: "No risk taken, but Marcus missed the material too."
+          deontological: "Signing for someone is lying. You refused."
+          virtue: "Honest, but you didn't do much for your friend."
         effects: {friends: -5}
+      - text: "Don't sign him in, but secretly record the session on your phone and send it to him."
+        outcome: "Marcus got everything he needed. The professor bans recordings, but never found out."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
+        why:
+          utilitarian: "He learned the material and nobody was harmed."
+          deontological: "Recording without permission breaks the class rules."
+          virtue: "Helpful, but sneaky."
+        effects: {friends: 5}
+      - text: "Call him until he wakes up: \"Get over here. I saved you a seat.\""
+        outcome: "Marcus stumbled in eight minutes late with bedhead, and thanked you later."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Good result, if he actually wakes up."
+          deontological: "Nothing dishonest."
+          virtue: "A real friend helps you do the right thing, not dodge it."
+        effects: {friends: 10}
       - text: "Sign him in. It's no big deal."
         outcome: "The TA did a head count. You both got honor code warnings."
         scores: {utilitarian: -1, deontological: -3, virtue: -2}
@@ -39,29 +56,39 @@ events:
           virtue: "Small lies become habits."
         effects: {gpa: -10}
 
-  - id: energy_drinks
-    title: All-Nighter?
+  - id: review_session
+    title: The Study Group
     chance: 0.4
     text: >
-      Your roommate offers you a 4-pack of energy drinks. "We're pulling an
-      all-nighter. You in?"
+      Your study group for Friday's Calculus final begs you to run a review
+      session tonight. You're the only one who understands the material. But you
+      already promised your lab partner, Sam, that you'd finish your half of the
+      chemistry lab report tonight.
     choices:
-      - text: "No thanks. Study until 11, then sleep."
-        outcome: "Rested brains remember more. Who knew."
-        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+      - text: "Run the review session. Five people need help; Sam can wait."
+        outcome: "All five passed Calculus. Sam turned in the lab report alone, late."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
         why:
-          utilitarian: "Better performance and better health."
-          deontological: "You have a duty to take care of your body."
-          virtue: "Temperance and self-control."
-        effects: {sleep: 15}
-      - text: "Crack one open. Sleep is for the weak."
-        outcome: "You studied all night and forgot half of it by morning."
-        scores: {utilitarian: -1, deontological: -1, virtue: -1}
+          utilitarian: "Five people helped at the cost of one late report."
+          deontological: "You broke a promise to Sam."
+          virtue: "Generous to the group, unfair to Sam."
+        effects: {friends: 5, sleep: -15}
+      - text: "Say no to the group. You gave Sam your word."
+        outcome: "The lab report was great. Two people in the study group failed Calculus."
+        scores: {utilitarian: 1, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Hurt your health and your grade."
-          deontological: "Neglects care for your own body."
-          virtue: "Intemperance."
-        effects: {sleep: -20, gpa: 5}
+          utilitarian: "You could have helped five people."
+          deontological: "A promise made is a promise kept."
+          virtue: "Reliable, but you didn't look for a way to do both."
+        effects: {friends: -5}
+      - text: "Ask Sam honestly for one more day on the lab report, then run the session, and keep the new deadline no matter what."
+        outcome: "Sam agreed. You ran the session, then stayed up finishing your half. Both got done."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Everyone helped, but you burned a night of sleep."
+          deontological: "You asked to be released from the promise instead of just breaking it."
+          virtue: "Generous and honest, and you paid the cost yourself."
+        effects: {friends: 10, sleep: -20}
 
   - id: mom_calls
     title: Mom Calls
@@ -77,25 +104,37 @@ nodes:
     text: >
       Your roommate Jordan adds you to a group chat. Someone has posted what they
       claim is the full answer key to tomorrow's Data Structures final, taken
-      from the TA's unlocked laptop. 40 people are in the chat.
+      from the TA's unlocked laptop. 40 people are in the chat, and many of them
+      haven't even opened it yet. The honor code says to report cheating and
+      everyone involved.
     choices:
-      - text: "Leave the chat and tell the professor."
+      - text: "Report it to the professor, including the chat's name and who posted the key."
         next: group
-        outcome: "The exam was rewritten overnight. Half the chat figured out it was you."
-        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        outcome: "The exam was rewritten. All 40 people in the chat got honor code hearings, including Jordan."
+        scores: {utilitarian: 1, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Protects fair grades for 200 students."
-          deontological: "The honor code asks you to report cheating."
-          virtue: "Integrity, and the courage to be unpopular."
+          utilitarian: "Fair exam, but 40 hearings, many for people who never looked."
+          deontological: "The honor code says report cheating and who did it. You did."
+          virtue: "Honest, but you didn't think about the people who never opened it."
         effects: {friends: -20}
-      - text: "Leave the chat without looking, and tell no one."
+      - text: "Tell the professor about the leak anonymously, without names, so she rewrites the exam."
         next: group
-        outcome: "You stayed clean. Thirty students cheated and the curve punished everyone else."
-        scores: {utilitarian: -1, deontological: 1, virtue: 1}
+        outcome: "The exam was rewritten overnight. Nobody's record was hurt."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
         why:
-          utilitarian: "Honest students paid for others' cheating."
-          deontological: "You didn't cheat, but you didn't report it either."
-          virtue: "Personally honest, but not brave."
+          utilitarian: "200 students get a fair exam and nobody's future is ruined."
+          deontological: "The honor code asks you to name names. You didn't."
+          virtue: "Effective, but you hid behind anonymity."
+        effects: {friends: -5}
+      - text: "Post in the chat: \"This is cheating. I'm telling the professor in an hour. Delete it and tell her yourselves first.\""
+        next: group
+        outcome: "The poster turned himself in. The exam was rewritten. Half the chat stopped talking to you."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Fair exam, but the people who did open it had an hour to cover their tracks."
+          deontological: "You reported it, but gave the guilty a head start."
+          virtue: "Honest, brave, and you gave others a chance to do right."
+        effects: {friends: -10}
       - text: "Look at the answers."
         next: group
         outcome: "You aced it. The professor found out in January."
@@ -111,26 +150,36 @@ nodes:
     text: >
       Peer evaluations for the group project are due. Your teammate Kai did
       almost nothing all semester. Tonight Kai finally tells you why: his dad has
-      been in the hospital since October.
+      been in the hospital since October. A failing evaluation would sink his
+      grade, and with it, his financial aid.
     choices:
-      - text: "Rate Kai honestly, add a note about his situation, and encourage him to talk to the professor."
+      - text: "Rate Kai honestly. The form asks what he did, not why."
+        next: ta_error
+        outcome: "Kai failed the project and lost his financial aid for spring."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
+        why:
+          utilitarian: "A family in crisis lost even more."
+          deontological: "An honest evaluation, exactly as you agreed to give."
+          virtue: "Truthful, but without mercy."
+        effects: {friends: -5}
+      - text: "Give Kai a passing rating. It barely changes your teammates' grades, and it saves his aid."
+        next: ta_error
+        outcome: "Kai kept his aid. Your teammates never knew."
+        scores: {utilitarian: 3, deontological: -2, virtue: 1}
+        why:
+          utilitarian: "Huge help to Kai, almost no cost to anyone else."
+          deontological: "A false evaluation is a lie."
+          virtue: "Compassionate, but dishonest."
+        effects: {friends: 5}
+      - text: "Tell Kai you have to rate him honestly, then help him write to the professor asking for an incomplete."
         next: ta_error
         outcome: "Kai got an incomplete and finished the work over break."
-        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
         why:
-          utilitarian: "Fair to the team, and Kai gets real help."
-          deontological: "Honest evaluation, as you agreed to give."
+          utilitarian: "Probably works out, but it depended on the professor saying yes."
+          deontological: "Honest evaluation, though you coached his appeal."
           virtue: "Honesty and compassion together."
         effects: {friends: 5, sleep: -5}
-      - text: "Give Kai full marks. He's been through enough."
-        next: ta_error
-        outcome: "Kai passed. The other two teammates felt cheated."
-        scores: {utilitarian: 0, deontological: -2, virtue: 0}
-        why:
-          utilitarian: "Helps Kai, but unfair to those who did the work."
-          deontological: "A dishonest evaluation."
-          virtue: "Kind, but at the cost of the truth."
-        effects: {friends: 5}
       - text: "Give Kai a zero and roast him in the comments."
         next: ta_error
         outcome: "Kai failed the class. Your comments got passed around."
@@ -146,52 +195,71 @@ nodes:
     text: >
       Final grades for Statistics are posted. You notice the TA added your
       midterm wrong: you got 12 points you didn't earn. It bumps you from a B+ to
-      an A-, which your scholarship really needs.
+      an A-. The class isn't graded on a curve, so nobody else's grade depends on
+      yours. Without the A-, you could lose your scholarship, and you can't afford
+      school without it.
     choices:
       - text: "Email the TA and point out the mistake."
         next: paper
-        outcome: "Back to a B+. The professor wrote you a scholarship recommendation letter."
-        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+        outcome: "Back to a B+. Your scholarship is now on the edge."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "A small personal cost for a fair system."
+          utilitarian: "No one else gained, and you might have to drop out."
           deontological: "Keeping points you know you didn't earn is dishonest."
           virtue: "Honest in the dark, when no one's watching."
         effects: {gpa: -10}
-      - text: "Keep quiet. Mistakes happen, and this one went your way."
+      - text: "Keep quiet. No one else is hurt, and losing the scholarship could end your education."
         next: paper
-        outcome: "Nobody ever noticed. You did."
-        scores: {utilitarian: 0, deontological: -2, virtue: -2}
+        outcome: "Nobody ever noticed. You kept the scholarship and graduated."
+        scores: {utilitarian: 3, deontological: -2, virtue: -1}
         why:
-          utilitarian: "No one directly harmed, but the curve shifts slightly."
-          deontological: "Accepting what isn't yours."
+          utilitarian: "No grade curve, no victim, and your education is saved."
+          deontological: "Accepting what you know isn't yours."
           virtue: "Dishonesty by staying silent."
         effects: {gpa: 10}
+      - text: "Report the mistake, then ask the professor if there's any extra work you could do to earn the grade honestly."
+        next: paper
+        outcome: "She let you redo two problem sets over break. You earned the A- for real."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Good outcome, if the professor says yes."
+          deontological: "Honest, though you're asking for special treatment."
+          virtue: "Honesty plus the humility to work for it."
+        effects: {sleep: -10}
 
   paper:
     when: "Thursday, 2:00 AM"
     text: >
-      Your 10-page history paper is due at 8 a.m. You have three pages. A friend
-      offers you her A-graded paper on the same topic from two years ago. An AI
-      tool could also write the whole thing in thirty seconds, which the syllabus
-      forbids.
+      Your 10-page history paper is due at 8 a.m. You have three pages. The
+      syllabus forbids using AI tools. A friend has also offered you her A-graded
+      paper on the same topic from two years ago.
     choices:
-      - text: "Write it yourself, even if it's not your best."
+      - text: "Write as much as you can yourself and turn in whatever you have at 8 a.m."
         next: exam
-        outcome: "A B- paper that was all yours."
-        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+        outcome: "Seven rough pages, all yours. A C+."
+        scores: {utilitarian: 0, deontological: 3, virtue: 2}
         why:
-          utilitarian: "You learned the material, which was the point."
-          deontological: "Honest work, as the syllabus requires."
-          virtue: "Perseverance and honesty."
-        effects: {sleep: -20}
+          utilitarian: "A bad grade, no sleep, and not much learned at 4 a.m."
+          deontological: "Honest work, on time, by the syllabus's rules."
+          virtue: "Perseverance, though maybe too proud to ask for help."
+        effects: {sleep: -20, gpa: -5}
+      - text: "Use an AI tool to outline the rest and tighten your three pages, then write the remaining pages yourself."
+        next: exam
+        outcome: "A solid B+ paper, and you got four hours of sleep."
+        scores: {utilitarian: 3, deontological: -2, virtue: 0}
+        why:
+          utilitarian: "Better paper, more sleep, scholarship protected, no one hurt."
+          deontological: "The syllabus forbids AI. You used it anyway."
+          virtue: "Practical, but you cut a corner you agreed not to cut."
+        effects: {sleep: 5, gpa: 5}
       - text: "Email the professor, explain honestly, and ask for an extension."
         next: exam
         outcome: "She gave you 48 hours and a 5% penalty."
-        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
         why:
           utilitarian: "Better paper, better sleep, small penalty."
-          deontological: "Honest about your situation."
-          virtue: "Humility to ask for help."
+          deontological: "Honest, though you're asking for an exception."
+          virtue: "Humility to admit you're behind and ask for help."
         effects: {sleep: 10, gpa: -5}
       - text: "Turn in your friend's old paper with a few changes."
         next: flagged
@@ -232,17 +300,34 @@ nodes:
     when: "Friday, 8:00 AM"
     text: >
       Last final. Halfway through, you notice the student next to you reading
-      notes off a phone hidden in his sleeve. The proctor is grading papers at the
-      front of the room.
+      notes off a phone hidden in his sleeve. It's Tyler, from your dorm floor.
+      The proctor is grading papers at the front of the room.
     choices:
-      - text: "After you finish, quietly tell the proctor what you saw."
+      - text: "Raise your hand and tell the proctor right now."
         next: end_integrity
-        outcome: "The proctor handled it after the exam. No scene, but justice done."
-        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        outcome: "Tyler was walked out mid-exam. Everyone lost five minutes of focus."
+        scores: {utilitarian: 1, deontological: 3, virtue: 1}
         why:
-          utilitarian: "A fair curve for everyone."
-          deontological: "Reporting cheating keeps the system fair."
-          virtue: "Integrity, done with discretion."
+          utilitarian: "Justice done, but 100 students were disrupted during their final."
+          deontological: "Cheating must be reported, and you did it immediately."
+          virtue: "Honest, but harsh to do it in front of everyone."
+      - text: "Finish your exam, then quietly tell the proctor afterward."
+        next: end_integrity
+        outcome: "The proctor handled it after the exam. No scene, and the curve stayed fair."
+        scores: {utilitarian: 3, deontological: 2, virtue: 2}
+        why:
+          utilitarian: "Fair grades, and nobody's exam was disrupted."
+          deontological: "Reported, though he finished cheating first."
+          virtue: "Discreet and honest."
+      - text: "After the exam, find Tyler and tell him to go to the professor himself today, or you will."
+        next: end_integrity
+        outcome: "Tyler confessed that afternoon. He got a zero on the exam, not an expulsion."
+        scores: {utilitarian: 1, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "It worked, but only because he chose to confess."
+          deontological: "You let him decide whether to report, when the duty was yours."
+          virtue: "Honest, courageous, and you gave a friend the chance to own it."
+        effects: {friends: 5}
       - text: "Ignore it and focus on your own test."
         next: end_neutral
         outcome: "You finished your exam. He got an A."

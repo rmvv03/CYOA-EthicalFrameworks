@@ -21,39 +21,66 @@ events:
     chance: 0.4
     text: >
       Nurse Okafor hands you a coffee and says, "You've been up 20 hours. Take 30
-      minutes in the on-call room. I'll wake you if anything changes."
+      minutes in the on-call room. I'll wake you if anything changes." The rest of
+      the night team has been up just as long. The on-call policy says the
+      coordinator stays at their station during an active case.
     choices:
       - text: "Take the nap."
-        outcome: "You came back sharper."
-        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        outcome: "You came back sharper and caught a scheduling conflict you'd missed."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
         why:
           utilitarian: "A rested coordinator makes fewer deadly mistakes."
-          deontological: "Caring for yourself is part of your duty to patients."
-          virtue: "Humility to accept help: practical wisdom."
+          deontological: "You left your station, though you stayed reachable."
+          virtue: "Accepted help, but only for yourself."
         effects: {stamina: 20, morale: 5}
-      - text: "Wave her off. There's too much to do."
-        outcome: "You kept going, slower and foggier."
-        scores: {utilitarian: -1, deontological: 0, virtue: -1}
+      - text: "Thank her, but stay at your desk as the on-call policy requires."
+        outcome: "You stayed at your post, slower and foggier."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
         why:
           utilitarian: "Exhaustion raises the risk of errors for everyone."
-          deontological: "No rule broken, but you're less able to do your duty."
-          virtue: "Pride dressed up as dedication."
+          deontological: "The policy says you stay at your station. You did."
+          virtue: "Dutiful, but too proud to accept help."
         effects: {stamina: -10}
+      - text: "Take 30 minutes, and set up a rest rotation so everyone on the night team gets a turn."
+        outcome: "Everyone got a break. The unit was short-handed for two hours."
+        scores: {utilitarian: 1, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "A short-staffed unit for two hours is a real risk."
+          deontological: "You and others left your stations during an active case."
+          virtue: "Care for your team, not just yourself."
+        effects: {stamina: 15, morale: 10}
 
   - id: steak_dinner
     title: A Free Dinner
     chance: 0.3
     text: >
       A drug company rep texts: she'd love to take you to the nicest steakhouse
-      in town to "talk about" her company's anti-rejection drug.
+      in town to "talk about" her company's new anti-rejection drug. Early
+      studies say it cuts rejection rates by a third.
     choices:
-      - text: "Politely decline."
-        outcome: "Your prescribing stayed free of any appearance of influence."
-        scores: {utilitarian: 1, deontological: 2, virtue: 2}
+      - text: "Decline. Hospital rules forbid gifts from drug companies."
+        outcome: "You never heard more about the drug from her."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Keeps choices about drugs based on what's best for patients."
-          deontological: "Hospital conflict-of-interest rules forbid it."
+          utilitarian: "Clean hands, but a promising drug went unheard."
+          deontological: "Conflict-of-interest rules forbid it. Simple."
           virtue: "Temperance and integrity."
+      - text: "Skip the dinner, but take a 20-minute meeting in your office to hear the data."
+        outcome: "The data was strong. Your hospital started a trial of the drug that spring."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
+        why:
+          utilitarian: "Fewer rejected organs means more lives saved."
+          deontological: "No gift taken, but you gave a sales rep special access."
+          virtue: "Practical, but you let a salesperson set your agenda."
+        effects: {trust: -5}
+      - text: "Decline, and tell her to bring the data to the hospital's pharmacy committee, where decisions like this belong."
+        outcome: "She did. The committee reviewed it three months later."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Gets the drug a fair look, but slowly."
+          deontological: "Proper channel, though you weren't required to do anything."
+          virtue: "Fair-minded: the drug gets judged on its merits, not on a steak."
+        effects: {trust: 5}
       - text: "Accept. You deserve a good meal."
         outcome: "A local reporter later listed you among staff taking pharma meals."
         scores: {utilitarian: -1, deontological: -2, virtue: -1}
@@ -68,17 +95,34 @@ events:
     chance: 0.35
     text: >
       You notice a new resident, Dr. Patel, gave a patient the wrong dose of a
-      blood thinner. No harm was done. She sees you noticed and quietly asks you
-      not to say anything.
+      blood thinner. No harm was done. The dosing chart is confusing, and she sees
+      you noticed. She quietly asks you not to say anything. Safety events must be
+      reported with the names of the staff involved.
     choices:
-      - text: "Help her report it through the safety system, which focuses on fixing problems, not blame."
-        outcome: "The report led to a clearer dosing chart for the whole unit."
-        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+      - text: "Report it yourself through the safety system, with her name, as required."
+        outcome: "The report led to a clearer dosing chart. Dr. Patel stopped speaking to you."
+        scores: {utilitarian: 2, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Fixing the system prevents the next patient's harm."
-          deontological: "Patient safety reporting is mandatory."
-          virtue: "Honest and kind together, like a mentor."
+          utilitarian: "The chart was fixed, but residents learned to hide mistakes from you."
+          deontological: "Safety reporting is mandatory. You did it fully."
+          virtue: "Honest, but you went around her instead of to her."
+        effects: {morale: -5}
+      - text: "File an anonymous report about the confusing dosing chart, without naming her."
+        outcome: "The chart was redesigned within a week. Nobody was blamed."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
+        why:
+          utilitarian: "The real problem, the chart, got fixed fast."
+          deontological: "An incomplete report, against the reporting rules."
+          virtue: "Protective, but you decided for her what she should own."
         effects: {morale: 5}
+      - text: "Tell her you won't keep it secret, and offer to sit with her while she reports it herself."
+        outcome: "Dr. Patel reported it. Later, she was the one teaching new residents to speak up."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Same fix, a day later."
+          deontological: "The report got made, completely."
+          virtue: "Honest and kind together, like a mentor."
+        effects: {morale: 5, stamina: -5}
       - text: "Keep her secret."
         outcome: "Three weeks later another resident made the same mistake. That patient was harmed."
         scores: {utilitarian: -2, deontological: -2, virtue: -1}
@@ -131,26 +175,36 @@ nodes:
       Your phone buzzes. It's Gerald Banks, chair of the hospital's board. His
       nephew is fourth on the kidney waiting list. Gerald mentions a $10 million
       gift for a new transplant wing, and says the gift "would be a lot easier"
-      if his nephew moved up.
+      if his nephew moved up. Hospital policy says any attempt to influence the
+      list must be reported to the compliance office.
     choices:
-      - text: "Politely refuse, and write down exactly what he said."
+      - text: "Politely refuse, write down exactly what he said, and report the call to compliance."
         next: family
-        outcome: "The gift was delayed. Your notes later protected the hospital."
-        scores: {utilitarian: 1, deontological: 3, virtue: 3}
+        outcome: "Compliance opened an investigation. The $10 million gift was withdrawn."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "The wing helps many people, but a rigged list hurts trust in every transplant."
-          deontological: "Organs can never be bought, directly or indirectly."
+          utilitarian: "The list is protected, but a wing that would have saved hundreds is gone."
+          deontological: "Organs can never be bought, and the policy says report it. You did both."
           virtue: "Integrity under pressure from someone powerful."
-        effects: {trust: 5, morale: 5}
-      - text: "Say you'll \"see what you can do,\" just to end the call."
+        effects: {trust: 5, morale: -5}
+      - text: "Refuse, but don't report it. The list stays untouched and the wing can still get built."
         next: family
-        outcome: "Gerald thought you'd agreed. He followed up three times."
-        scores: {utilitarian: -1, deontological: -2, virtue: -2}
+        outcome: "Gerald dropped it. The wing opened two years later and treats 300 patients a year."
+        scores: {utilitarian: 3, deontological: 0, virtue: 0}
         why:
-          utilitarian: "Postpones the conflict and makes it bigger."
-          deontological: "A false promise is still a lie."
-          virtue: "Cowardly evasion."
-        effects: {stamina: -10}
+          utilitarian: "The list stayed fair AND the wing got built. Hundreds helped."
+          deontological: "You hid an attempt at corruption that policy says you must report."
+          virtue: "You let a powerful man off the hook."
+        effects: {morale: 5}
+      - text: "Tell him plainly that what he asked is wrong, and that you'll report it unless he reports it himself by Monday."
+        next: family
+        outcome: "Gerald reported himself and stepped back from the board. The gift went ahead, smaller."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Most of the good, with a little risk he'd refuse."
+          deontological: "The report got made, a few days late."
+          virtue: "Honest and courageous, and you gave him the chance to do right."
+        effects: {trust: 5, stamina: -5}
       - text: "Move the nephew up. Think how many lives the new wing will save."
         next: audit
         outcome: "The nephew got a kidney ahead of three sicker patients."
@@ -190,19 +244,38 @@ nodes:
     when: "Saturday, 4:00 AM"
     text: >
       The donor, Ben, signed up as an organ donor on his driver's license. His
-      son agrees with donating. His daughter Emily, overwhelmed with grief,
-      begs you to stop: "Don't cut him up. Please." Legally, Ben's registration
-      is consent.
+      son agrees with donating. His daughter Emily just arrived, overwhelmed with
+      grief, and begs for time with her father: "Please, I didn't get to say
+      goodbye." Legally, Ben's registration is consent. Every hour of waiting
+      lowers the chance the heart can be used.
     choices:
-      - text: "Proceed as Ben wished, while staying with Emily and explaining gently."
+      - text: "Proceed now, as Ben legally chose. His wishes about his own body come first."
         next: crisis
-        outcome: "Ben's organs saved four lives. Emily later thanked you for staying with her."
-        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        outcome: "Ben's organs saved four lives. Emily never got her goodbye."
+        scores: {utilitarian: 2, deontological: 3, virtue: 1}
         why:
           utilitarian: "Four lives saved."
-          deontological: "Respects Ben's own choice about his body."
-          virtue: "Compassion and resolve together."
-        effects: {stamina: -15, morale: 5}
+          deontological: "Ben made the choice himself. You honored it exactly."
+          virtue: "Right, but you rushed past a grieving daughter."
+        effects: {morale: -5}
+      - text: "Start the recovery immediately so every organ is usable, and have the chaplain sit with Emily."
+        next: crisis
+        outcome: "The heart was still viable. Ben's organs saved five lives."
+        scores: {utilitarian: 3, deontological: 2, virtue: 0}
+        why:
+          utilitarian: "Five lives instead of four."
+          deontological: "Honors Ben's choice."
+          virtue: "You handed her grief to someone else."
+        effects: {trust: -5}
+      - text: "Give Emily an hour with her father before the recovery, even though the heart may not be usable after that."
+        next: crisis
+        outcome: "Emily said goodbye. The heart couldn't be used, but the liver and kidneys saved three lives."
+        scores: {utilitarian: 1, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "One fewer life saved."
+          deontological: "Ben's choice is still honored, just later."
+          virtue: "Compassion for the living, without abandoning Ben's wishes."
+        effects: {morale: 10, stamina: -10}
       - text: "Stop the donation to spare Emily more pain."
         next: crisis
         outcome: "The organs were lost. Four patients kept waiting; one died."
@@ -212,33 +285,43 @@ nodes:
           deontological: "Overrides Ben's clearly stated wishes."
           virtue: "Compassionate to Emily, but not to the patients or Ben."
         effects: {morale: -15}
-      - text: "Proceed quickly, and have security keep Emily out of the room."
-        next: crisis
-        outcome: "Organs recovered. Emily went on the news to describe how she was treated."
-        scores: {utilitarian: 2, deontological: 1, virtue: -2}
-        why:
-          utilitarian: "Lives saved, but public trust in donation was hurt."
-          deontological: "Legally correct; treated Emily as an obstacle."
-          virtue: "Cold."
-        effects: {trust: -15}
 
   crisis:
     when: "Saturday, 9:00 AM"
     text: >
       You've been awake for 30 hours. The kidney surgery is about to start when
-      you spot a mismatch in the blood-type paperwork. It's probably a typo, but
-      re-running the test takes three hours, and the surgeon is already
-      scrubbed in and annoyed.
+      you spot a mismatch in the blood-type paperwork. It's probably a typo.
+      Protocol says to re-run the blood test, which takes three hours, and every
+      hour outside the body makes the kidney less likely to work. The surgeon is
+      already scrubbed in.
     choices:
-      - text: "Stop everything and re-run the test."
+      - text: "Stop everything and re-run the test, as the protocol requires."
         next: social
-        outcome: "It was a typo. The surgery went fine, three hours late."
-        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        outcome: "It was a typo. The surgery went three hours late, and the kidney was slow to start working."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "A wrong-blood-type transplant can kill. Three hours is cheap."
+          utilitarian: "Safe, but the delay made the kidney weaker."
           deontological: "Safety checks are not optional."
           virtue: "The courage to slow down when everyone wants speed."
         effects: {stamina: -10, morale: -5}
+      - text: "Have the lab pull up the original blood test record instead. It takes 20 minutes, not three hours."
+        next: social
+        outcome: "The record matched: a typo. Surgery started on time and the kidney did well."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
+        why:
+          utilitarian: "Same safety answer, and a healthier kidney."
+          deontological: "The protocol says re-test. You substituted your own shortcut."
+          virtue: "Clever, but you're exhausted and trusting your own judgment."
+        effects: {stamina: -5}
+      - text: "Tell the surgeon you've been awake 30 hours and don't trust your own eyes, and ask a rested coordinator to review it before anyone decides."
+        next: social
+        outcome: "The fresh coordinator found the typo in ten minutes and took over. You slept 14 hours."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Fast and safe, though it depended on someone being free."
+          deontological: "Not the formal re-test, but a proper handoff."
+          virtue: "Knowing your limits, and saying so out loud, is wisdom."
+        effects: {stamina: 30}
       - text: "It's obviously a typo. Let them proceed."
         next: end_luck
         outcome: "It was a typo. This time."
@@ -247,15 +330,6 @@ nodes:
           utilitarian: "You gambled a life on a guess."
           deontological: "Skipping a required safety check."
           virtue: "Reckless, made worse by exhaustion."
-      - text: "Hand off to a rested coordinator, tell them about the mismatch, and go home."
-        next: social
-        outcome: "The fresh coordinator re-ran the test. You slept for 14 hours."
-        scores: {utilitarian: 3, deontological: 3, virtue: 3}
-        why:
-          utilitarian: "Best outcome: the check is done, and a tired person is out of the loop."
-          deontological: "Fulfills your duty by passing it on responsibly."
-          virtue: "Knowing your limits is wisdom."
-        effects: {stamina: 30}
 
   social:
     when: "Monday, 7:00 AM"
@@ -264,24 +338,33 @@ nodes:
       young man!" Jake's mother is crying on the morning news. Your inbox is
       full of hate mail.
     choices:
-      - text: "Work with the hospital to explain how fair allocation works, without naming any patient."
-        next: end_fair
-        outcome: "The explainer was shared widely. Donor sign-ups in the state went up."
-        scores: {utilitarian: 3, deontological: 3, virtue: 3}
-        why:
-          utilitarian: "Restores trust in donation, which saves future lives."
-          deontological: "Truthful while protecting patient privacy."
-          virtue: "Calm, honest and kind."
-        effects: {trust: 15}
       - text: "Say nothing at all. Patient privacy comes first."
         next: end_quiet
-        outcome: "The story faded slowly. Trust took a hit."
-        scores: {utilitarian: 0, deontological: 2, virtue: 1}
+        outcome: "Privacy was fully protected. The story faded slowly, and trust took a hit."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Misinformation spread unanswered."
-          deontological: "Privacy perfectly protected."
-          virtue: "Careful, but maybe too passive."
+          utilitarian: "Misinformation spread unanswered and donor sign-ups dropped."
+          deontological: "Privacy is a strict duty. You kept it perfectly."
+          virtue: "Careful, but passive while people suffered."
         effects: {trust: -10}
+      - text: "Work with the hospital on a public explainer of how fair allocation works, without naming any patient."
+        next: end_fair
+        outcome: "The explainer was shared widely. Donor sign-ups in the state went up."
+        scores: {utilitarian: 3, deontological: 2, virtue: 2}
+        why:
+          utilitarian: "Restores trust in donation, which saves future lives."
+          deontological: "Truthful, though everyone can guess which patients it's about."
+          virtue: "Calm and honest, but it doesn't speak to the people actually hurting."
+        effects: {trust: 15}
+      - text: "Call Jake's mother yourself. Don't defend the decision; just listen, and tell her Jake is still at the top of the list."
+        next: end_fair
+        outcome: "She cried for twenty minutes. That afternoon she asked people to stop sharing the video."
+        scores: {utilitarian: 1, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "One family helped. The video kept spreading for a while."
+          deontological: "Nothing private shared; she's Jake's guardian."
+          virtue: "Compassion, humility and courage in one phone call."
+        effects: {trust: 5, morale: 5}
       - text: "Leak Maria's 18 months of sobriety records to prove she deserved it."
         next: end_breach
         outcome: "Maria's private medical history was all over the internet."

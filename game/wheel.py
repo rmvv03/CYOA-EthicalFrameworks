@@ -1,9 +1,10 @@
 """The framework wheel: spins at the start of the game to assign the player a framework."""
 import math
 import random
+import sys
 import time
 
-from rich.console import Console
+from rich.console import Console, Group
 from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
@@ -15,6 +16,7 @@ ATTRIBUTION = "D. Todd Christofferson"
 
 SLOT_COLORS = ["bright_red", "bright_blue", "bright_green"]
 WIDTH, HEIGHT = 48, 13
+READ_DELAY = 5  # seconds to read the reminder before the game moves on
 
 
 def reminder_box() -> Panel:
@@ -76,30 +78,48 @@ def spin(console: Console, frameworks: dict) -> str:
     pos = target
 
     if console.is_terminal:
-        # Wheel on top, reminder underneath. To keep the picture from flickering,
-        # each frame moves the cursor up and redraws only the wheel's lines.
-        reminder = reminder_box()
-        below = len(console.render_lines(reminder, console.options, pad=False))
-        above = HEIGHT + 2 + below  # wheel panel = canvas + 2 border lines
+        # Only the wheel shows while it spins. Each frame moves the cursor back up
+        # and redraws the wheel in place.
+        wheel_lines = HEIGHT + 2  # canvas + 2 border lines
         console.clear()
         console.show_cursor(False)
         try:
             console.print(_wheel(labels, 0))
-            console.print(reminder)
             for i in range(1, steps + 1):
-                _redraw(console, _wheel(labels, i % len(slots), landed=(i == steps)), above, below)
+                _redraw(console, _wheel(labels, i % len(slots)), wheel_lines)
                 time.sleep(0.03 + 0.4 * (i / steps) ** 3)  # slow down toward the end
+            # Landed: draw the final wheel again with the reminder box beside it.
+            _redraw(console, _landed(console, _wheel(labels, pos, landed=True)), wheel_lines)
         finally:
             console.show_cursor(True)
+        time.sleep(READ_DELAY)  # time to read the quote before the next box appears
+        _discard_typed_keys()
     else:  # not a real terminal (e.g. piped input): skip the animation
-        console.print(_wheel(labels, pos, landed=True))
-        console.print(reminder_box())
+        console.print(_landed(console, _wheel(labels, pos, landed=True)))
 
     return slots[pos]
 
 
-def _redraw(console: Console, wheel: Panel, up: int, down: int) -> None:
-    console.file.write(f"\x1b[{up}A\r")  # cursor up to the wheel's first line
-    console.print(wheel)
-    console.file.write(f"\x1b[{down}B\r")  # back down past the reminder
+def _landed(console: Console, wheel: Panel):
+    """Wheel with the reminder box on its right, or underneath if the window is too narrow."""
+    if console.width >= 2 * (WIDTH + 4) + 2:
+        grid = Table.grid(padding=(0, 2))
+        grid.add_row(wheel, reminder_box())
+        return grid
+    return Group(wheel, reminder_box())
+
+
+def _discard_typed_keys() -> None:
+    """Drop any Enter presses made during the animation or reading pause, so they don't skip the next screen."""
+    try:
+        import termios  # Linux/macOS only; the Docker container is Linux
+
+        termios.tcflush(sys.stdin, termios.TCIFLUSH)
+    except Exception:  # Windows, or stdin isn't a terminal: nothing to discard
+        pass
+
+
+def _redraw(console: Console, renderable, up: int) -> None:
+    console.file.write(f"\x1b[{up}A\r")  # cursor back up to the wheel's first line
+    console.print(renderable)
     console.file.flush()

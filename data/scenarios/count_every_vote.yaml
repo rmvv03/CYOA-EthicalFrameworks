@@ -17,29 +17,39 @@ stats:
   standing:  {name: Your Standing,      start: 50, max: 100, fail: fail_standing}
 
 events:
-  - id: pizza
-    title: Free Pizza
+  - id: maria
+    title: Maria's Mistakes
     chance: 0.35
     text: >
-      Twelve pizzas show up at the counting room with a note: "Thanks for all you
-      do! — Friends of Alex Marsh." Your coworkers are starving.
+      It's 3 a.m. Maria, a coworker and single mom, has made two data-entry
+      errors in the last hour. She sees you notice and begs you not to tell the
+      supervisor. If she gets sent home, she loses the overtime she needs to make
+      rent this month.
     choices:
-      - text: "Send them back politely. Election workers can't accept gifts from campaigns."
-        outcome: "Everyone grumbled, then ordered their own. The observers noticed."
-        scores: {utilitarian: 1, deontological: 3, virtue: 2}
+      - text: "Tell the supervisor so someone rested takes over her station."
+        outcome: "Maria went home in tears. Her replacement made no errors the rest of the night."
+        scores: {utilitarian: 3, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Small cost now, protects trust in the count."
-          deontological: "Gift rules exist to protect neutrality. You kept them."
-          virtue: "Impartial even in small things."
-        effects: {confidence: 5}
-      - text: "Eat up. It's just pizza."
-        outcome: "A photo of the pizza boxes went viral as proof the count was rigged."
-        scores: {utilitarian: -1, deontological: -2, virtue: -1}
+          utilitarian: "An accurate count in a governor's race outweighs one paycheck."
+          deontological: "Errors in the count have to be reported. That's the job."
+          virtue: "Correct, but cold to someone who was struggling."
+        effects: {integrity: 5, standing: 5}
+      - text: "Say nothing, but quietly double-check all of her entries for the rest of the shift."
+        outcome: "You caught one more mistake and fixed it. Maria made rent. Nobody else knows."
+        scores: {utilitarian: 2, deontological: -1, virtue: 3}
         why:
-          utilitarian: "One meal wasn't worth the hit to public trust."
-          deontological: "Breaks the gift rule for election workers."
-          virtue: "Careless about the appearance of bias."
-        effects: {confidence: -15}
+          utilitarian: "The errors got caught and she kept her rent money."
+          deontological: "Fixing things off the record isn't the same as reporting them."
+          virtue: "Compassion and diligence at the same time."
+        effects: {integrity: 5}
+      - text: "Clock her out, let her sleep in the break room, and finish her work under her login."
+        outcome: "The audit log showed Maria entering ballots while she was asleep. Both of you were written up."
+        scores: {utilitarian: 1, deontological: -3, virtue: 0}
+        why:
+          utilitarian: "Kept her paid, but you're tired too, and now nobody is checking your work."
+          deontological: "Working under someone else's login breaks basic security rules."
+          virtue: "Kind, but dishonest."
+        effects: {integrity: -10, standing: -10}
 
   - id: threats
     title: Your Phone Rings
@@ -78,27 +88,38 @@ nodes:
     when: "Election Night, 9:12 PM"
     text: >
       The unofficial results page is showing strange jumps, and there are logins
-      to the reporting server from an account that should be disabled. The polls
-      closed two hours ago and the whole state is watching the website.
+      to the reporting server from an account that should be disabled. The state's
+      incident protocol says to take public reporting offline when a compromise is
+      suspected. But a blacked-out results page in a close governor's race will
+      start its own rumors within minutes.
     choices:
-      - text: "Take the results page offline and call the County Clerk right now."
+      - text: "Follow the protocol: take the results page offline now."
         next: investigate
-        outcome: "Results went dark for an hour, and the hole was found fast."
-        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        outcome: "The page went dark. #JuniperBlackout was trending within twenty minutes."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Stops wrong numbers from spreading to millions of people."
-          deontological: "Your duty is to report security incidents immediately."
-          virtue: "Responsible, even knowing it would cause a stir."
-        effects: {confidence: -5, integrity: 5}
-      - text: "Leave it up and quietly investigate on your own first."
+          utilitarian: "A dark results page on election night starts a panic of its own."
+          deontological: "The protocol exists for exactly this moment. You followed it."
+          virtue: "Responsible, but mechanical. You didn't weigh the panic."
+        effects: {integrity: 5, confidence: -10}
+      - text: "Leave the page up with a banner: \"Unofficial results under review; numbers may change.\""
         next: investigate
-        outcome: "You found the problem, but wrong numbers were online for an hour."
-        scores: {utilitarian: -1, deontological: -1, virtue: 0}
+        outcome: "People kept watching, warned that the numbers might change. There was no panic."
+        scores: {utilitarian: 3, deontological: -1, virtue: 1}
         why:
-          utilitarian: "Bad data spread while you worked alone."
-          deontological: "Skipped your duty to report."
-          virtue: "Diligent, but a bit too proud to ask for help."
-        effects: {integrity: -10}
+          utilitarian: "People kept getting information, honestly labeled, and nobody panicked."
+          deontological: "You overrode a written protocol on your own judgment."
+          virtue: "Prudent, but you made the call alone."
+        effects: {confidence: 5, standing: -5}
+      - text: "Walk into the counting room and tell the Clerk and both campaigns' observers what you're seeing, even though you aren't sure yet."
+        next: investigate
+        outcome: "Both campaigns heard it from you first, so neither could claim it was hidden from them."
+        scores: {utilitarian: 1, deontological: 0, virtue: 3}
+        why:
+          utilitarian: "You may have spread an unconfirmed rumor to both campaigns."
+          deontological: "The protocol says to notify the Clerk, not the campaigns."
+          virtue: "Candor: you'd rather be open and wrong than secretive and right."
+        effects: {integrity: 5, confidence: 5, standing: -10}
       - text: "Ignore it. Paper ballots are the real count anyway."
         next: ignored
         outcome: "The wrong numbers went national."
@@ -139,27 +160,37 @@ nodes:
     text: >
       You find it. Someone changed the unofficial online totals to show Marsh,
       your candidate, ahead by 4,000 votes. The paper ballots and the counting
-      machines were not touched. It only affects what the public sees tonight.
+      machines were not touched. You're the one who has to fix it, and you voted
+      for Marsh.
     choices:
-      - text: "Report it and post corrected numbers with an explanation."
+      - text: "Restore the real numbers and post publicly that the results site was hacked."
         next: correction
-        outcome: "The public saw the real totals by midnight, with an honest explanation."
-        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        outcome: "The truth was out by midnight. So were the first protesters."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Accurate results protect everyone's trust."
-          deontological: "Truth and your oath of office both demand it."
-          virtue: "Fair-minded even when it hurts your side."
-        effects: {integrity: 10, confidence: -5}
-      - text: "Wait. The official canvass will fix it anyway. Why make a scene?"
-        next: wait
-        outcome: "Wrong numbers stood for days."
-        scores: {utilitarian: -2, deontological: -2, virtue: -2}
+          utilitarian: "The word \"hack\" tonight, in a race this close, could start protests."
+          deontological: "The public is owed the truth, and right away."
+          virtue: "Honest and brave."
+        effects: {integrity: 10, confidence: -10}
+      - text: "Restore the real numbers with a notice that a \"reporting error\" was corrected. Say \"hack\" tomorrow, once the state confirms it."
+        next: correction
+        outcome: "A quiet night. When \"hack\" came out the next day, some people called the first notice a cover-up."
+        scores: {utilitarian: 3, deontological: -2, virtue: 0}
         why:
-          utilitarian: "A days-long false lead does lasting damage."
-          deontological: "Withholding known errors violates your duty."
-          virtue: "Avoided conflict instead of doing right."
-        effects: {integrity: -10}
-      - text: "Text a friend on the Marsh campaign first so they can 'get ready.'"
+          utilitarian: "A calm night, and the truth still came out within a day."
+          deontological: "\"Reporting error\" is a deliberate half-truth."
+          virtue: "Prudent, but evasive."
+        effects: {confidence: 5, integrity: -5}
+      - text: "Before anything is posted, tell the Clerk you voted for Marsh and ask a coworker who voted for Whitfield to check your work."
+        next: correction
+        outcome: "The wrong numbers stayed up an extra hour, but no one could say a partisan made the fix."
+        scores: {utilitarian: 1, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "The wrong numbers stayed up for an extra hour."
+          deontological: "No rule requires you to reveal your vote; your ballot is secret."
+          virtue: "Self-knowledge and fairness: you guarded against your own bias."
+        effects: {integrity: 10, standing: -5}
+      - text: "Text a friend on the Marsh campaign first so they can \"get ready.\""
         next: tipoff
         outcome: "You gave one side secret information from inside the election office."
         scores: {utilitarian: -2, deontological: -3, virtue: -3}
@@ -229,7 +260,7 @@ nodes:
       reporter is waiting outside the office asking for you by name.
     choices:
       - text: "Give the facts and evidence to the county's spokesperson, and let them speak."
-        next: suspect
+        next: statement
         outcome: "The county held a clear press conference with the logs on screen."
         scores: {utilitarian: 2, deontological: 3, virtue: 2}
         why:
@@ -238,7 +269,7 @@ nodes:
           virtue: "Humble and helpful."
         effects: {confidence: 10}
       - text: "Post your own long explanation on social media to set the record straight."
-        next: suspect
+        next: statement
         outcome: "Your post was screenshotted and twisted by both sides."
         scores: {utilitarian: -1, deontological: -1, virtue: 1}
         why:
@@ -247,7 +278,7 @@ nodes:
           virtue: "Brave and honest, but not wise."
         effects: {standing: -10, confidence: -5}
       - text: "Call your brother-in-law and calmly walk him through what happened."
-        next: suspect
+        next: statement
         outcome: "He took down his post and told his friends what really happened."
         scores: {utilitarian: 1, deontological: 1, virtue: 3}
         why:
@@ -255,6 +286,42 @@ nodes:
           deontological: "Shared only public facts, nothing confidential."
           virtue: "Patient, kind and truthful with family."
         effects: {confidence: 5}
+
+  statement:
+    when: "Day 2, 9:00 AM"
+    text: >
+      Armed protesters are gathering outside the county building. The Clerk wants
+      to announce: "There is no evidence that any vote-counting system was
+      compromised." That's technically true, since only the public website was
+      hacked. She asks you to sign off on it.
+    choices:
+      - text: "Sign off. It's true, and it might keep people from getting hurt."
+        next: suspect
+        outcome: "The crowd thinned out by evening. Weeks later, a reporter called the statement \"technically true.\""
+        scores: {utilitarian: 3, deontological: -2, virtue: -1}
+        why:
+          utilitarian: "Calming an armed crowd is worth more than a footnote."
+          deontological: "Technically true but designed to mislead. That's still deception."
+          virtue: "Took the easy way out."
+        effects: {confidence: 10, integrity: -10}
+      - text: "Refuse unless the statement says the results website was hacked."
+        next: suspect
+        outcome: "The full truth went out. The crowd outside doubled by noon."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
+        why:
+          utilitarian: "Full honesty right now could inflame a dangerous crowd."
+          deontological: "You won't put your name to a misleading statement."
+          virtue: "Honest, but rigid. You didn't look for a better way."
+        effects: {integrity: 5, confidence: -10, standing: -5}
+      - text: "Write a statement with her that is both honest and calming, and offer to stand at the podium beside her to answer questions."
+        next: suspect
+        outcome: "You explained the hack and why the paper ballots were safe. Some people booed. Most of them listened."
+        scores: {utilitarian: 1, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Slower and riskier than the short statement."
+          deontological: "Honest, though you're now speaking outside your IT role."
+          virtue: "Courage and practical wisdom together."
+        effects: {integrity: 5, confidence: 5, standing: 5}
 
   suspect:
     when: "Day 4, 2:00 PM"
@@ -264,85 +331,98 @@ nodes:
       thought he was "balancing it out." He begs you not to report him. He has a
       newborn daughter.
     choices:
-      - text: "Report him to law enforcement as the law requires."
+      - text: "Report him to law enforcement today, as the law requires."
         next: recount
         outcome: "Kyle was charged. The public saw the system catch its own."
-        scores: {utilitarian: 2, deontological: 3, virtue: 1}
+        scores: {utilitarian: 1, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Accountability deters the next person."
+          utilitarian: "Deterrence, but that's all you get out of it."
           deontological: "The law applies equally to people you like."
-          virtue: "Just, though without much mercy."
-        effects: {integrity: 10, confidence: 5}
-      - text: "Report him, and also write a letter asking the court for mercy."
+          virtue: "Just, but without mercy."
+        effects: {integrity: 10}
+      - text: "Give him 24 hours to turn himself in, and urge him to go public about how online rumors convinced him."
+        next: recount
+        outcome: "Kyle turned himself in. His video confession was watched two million times."
+        scores: {utilitarian: 3, deontological: 0, virtue: 2}
+        why:
+          utilitarian: "His story could reach thousands who believe the same rumors."
+          deontological: "You delayed a reporting duty that wasn't yours to delay."
+          virtue: "Gave him the chance to take responsibility himself."
+        effects: {confidence: 10, standing: -10}
+      - text: "Report him today, then write the judge asking for mercy."
         next: recount
         outcome: "Kyle took a plea deal and now teaches others about election misinformation."
-        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
         why:
-          utilitarian: "Justice served, and a person redeemed."
-          deontological: "You did your duty; mercy is allowed after it."
-          virtue: "Justice and compassion together."
+          utilitarian: "Justice was done, and his sentence fit better."
+          deontological: "Duty done, but an election official lobbying a court blurs your role."
+          virtue: "Justice and mercy together."
         effects: {integrity: 10, confidence: 5}
-      - text: "Cover for him. Say it was an outside attack."
-        next: end_coverup
-        outcome: "The lie unraveled, and both of you were charged."
-        scores: {utilitarian: -2, deontological: -3, virtue: -2}
-        why:
-          utilitarian: "False blame on 'outsiders' fed more conspiracy theories."
-          deontological: "Lying to investigators is a crime."
-          virtue: "Misplaced loyalty."
-        effects: {integrity: -25, standing: -20}
 
   recount:
     when: "Day 12, 4:30 PM"
     text: >
       The race is close enough for an automatic hand recount, and you're on a
-      counting team. Marsh is still behind by 300 votes. A teammate whispers that
-      a box of mail ballots from a Whitfield-leaning precinct could just go
-      "missing" for a while.
+      counting team. Your team finds 52 ballots where voters circled a name instead
+      of filling in the bubble. State law says only filled bubbles count. Most of
+      them are clearly for Whitfield, so throwing them out helps your candidate,
+      Marsh, who is behind by 30.
     choices:
-      - text: "Say no, write down what he said, and tell the supervisor."
+      - text: "Reject them. The law is clear and applies to everyone."
+        next: end_letter
+        outcome: "Without those ballots, Marsh pulled ahead."
+        scores: {utilitarian: 0, deontological: 3, virtue: 1}
+        why:
+          utilitarian: "52 people lost their vote over a technicality."
+          deontological: "You don't get to rewrite election law at the counting table."
+          virtue: "Lawful, and it happens to help your side. Did that tempt you?"
+        effects: {confidence: -10}
+      - text: "Count them. The voters' intent is obvious."
+        next: end_intent
+        outcome: "Whitfield's lead held, but your team's tally was challenged in court."
+        scores: {utilitarian: 3, deontological: -2, virtue: 1}
+        why:
+          utilitarian: "The result matches what voters actually wanted."
+          deontological: "You replaced the law with your own judgment."
+          virtue: "Fair-minded, but you overstepped your role."
+        effects: {integrity: -10}
+      - text: "Set them aside, flag them for the canvass board with both campaigns watching, and say on record that you think the intent is clear, even though that hurts Marsh."
         next: end_trust
-        outcome: "He was removed from the team. The box was counted."
-        scores: {utilitarian: 3, deontological: 3, virtue: 3}
+        outcome: "The board reviewed every ballot in public and published its reasoning."
+        scores: {utilitarian: 1, deontological: 2, virtue: 3}
         why:
-          utilitarian: "Every voter in that precinct is protected."
-          deontological: "Every legal vote must be counted, period."
-          virtue: "Integrity and courage, against your own preference."
-        effects: {integrity: 10, confidence: 10}
-      - text: "Say nothing, but make sure the box gets counted yourself."
-        next: end_quiet
-        outcome: "The box was counted. He was never reported."
-        scores: {utilitarian: 1, deontological: 0, virtue: 1}
-        why:
-          utilitarian: "Votes were counted, but he could try again."
-          deontological: "You kept your own duty, not your duty to report."
-          virtue: "Honest, but not quite brave."
-      - text: "Look the other way."
-        next: end_corrupt
-        outcome: "600 voters' ballots disappeared."
-        scores: {utilitarian: -3, deontological: -3, virtue: -3}
-        why:
-          utilitarian: "Hundreds of voters silenced."
-          deontological: "Complicity in election fraud."
-          virtue: "Cowardice."
-        effects: {integrity: -30}
+          utilitarian: "Days of delay while the protests grew."
+          deontological: "Respects the process. The board decides, not you."
+          virtue: "Honest against your own interest, and humble about your role."
+        effects: {integrity: 5, confidence: 5}
 
   end_trust:
     ending: true
     title: "Every Vote Counted"
     text: >
-      Whitfield wins by 287 votes. You're disappointed, and you'll vote again
-      next time. But the audit is clean, the observers sign off, and your county
-      is held up as a model. Democracy only works if the people counting the
-      votes care more about the count than the winner.
+      The canvass board rules that the circled ballots show clear intent, and
+      Whitfield wins by 19 votes. You're disappointed, and you'll vote again next
+      time. But the audit is clean, both campaigns sign off, and your county is
+      held up as a model. Democracy only works if the people counting the votes
+      care more about the count than the winner.
 
-  end_quiet:
+  end_letter:
     ending: true
-    title: "Quietly Correct"
+    title: "By the Letter"
     text: >
-      The count is right and the result stands. You did your part, but you'll
-      always wonder whether the teammate you didn't report is counting ballots
-      somewhere else next year.
+      Marsh wins by 22 votes. The law was followed exactly, and the courts uphold
+      the result. But 52 voters learn their ballots were thrown out over how they
+      marked them, and half of them say they won't bother voting again. You got
+      the winner you wanted. You're not sure you got it the right way.
+
+  end_intent:
+    ending: true
+    title: "The Will of the Voters"
+    text: >
+      Whitfield wins, but Marsh's lawyers point out that your team ignored state
+      law. A judge orders those ballots reviewed again by the book, and the result
+      hangs in the air for weeks. It probably matched what the voters wanted. It
+      definitely wasn't your call to make.
 
   end_coverup:
     ending: true

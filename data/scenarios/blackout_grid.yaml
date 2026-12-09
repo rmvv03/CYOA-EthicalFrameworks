@@ -29,16 +29,33 @@ events:
     chance: 0.35
     text: >
       A "threat intelligence" contractor calls your cell. For $5,000 he'll "hack
-      back" into the attackers' servers and wipe them out, no questions asked.
+      back" into the attackers' servers and wipe them out, no questions asked. He
+      also says he already has a list of the attackers' IP addresses, for sale.
     choices:
       - text: "Decline and pass his number to the FBI field office."
-        outcome: "Hacking back is illegal; the tip helped investigators."
-        scores: {utilitarian: 2, deontological: 3, virtue: 2}
+        outcome: "The FBI opened a file on him. The attackers' addresses took another week to find."
+        scores: {utilitarian: 2, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Avoids escalation and collateral damage to innocent servers."
-          deontological: "Unauthorized access is illegal no matter who the target is."
-          virtue: "Shows restraint instead of revenge."
+          utilitarian: "Avoids collateral damage, but you passed up useful information."
+          deontological: "Hacking back is a crime. Reporting someone who offers it is right."
+          virtue: "By the book, but you never even talked to him."
         effects: {career: 5}
+      - text: "Don't hire him, but buy the list of IP addresses and block them."
+        outcome: "Blocking the list stopped two more break-in attempts that night."
+        scores: {utilitarian: 3, deontological: -1, virtue: 0}
+        why:
+          utilitarian: "Real protection for 400,000 people, right now."
+          deontological: "You paid for data that was probably gathered illegally."
+          virtue: "Practical, but you made a deal with someone shady."
+        effects: {grid: 10, career: -5}
+      - text: "Tell him plainly why hacking back could hurt innocent people, and that you'll report the offer if he does it."
+        outcome: "He went quiet, then sent the IP list for free and hung up."
+        scores: {utilitarian: 1, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "It worked this time, but he's still out there making offers."
+          deontological: "You threatened to report instead of reporting."
+          virtue: "Honest and firm, and you gave him the chance to do better."
+        effects: {grid: 5}
       - text: "Pay him. They started it."
         outcome: "He wiped a hospital's server the attackers had hijacked."
         scores: {utilitarian: -3, deontological: -3, virtue: -2}
@@ -53,23 +70,33 @@ events:
     chance: 0.4
     text: >
       The night intern, Priya, pulls you aside. She's shaking. She thinks she
-      clicked a phishing link last week, and the attack might be her fault.
+      clicked a phishing link last week, and the attack might be her fault. Policy
+      says incident reports must name everyone involved.
     choices:
-      - text: "Thank her, report it through the proper channel, and protect her from blame."
-        outcome: "Her report found the entry point fast, and staff learned it's safe to speak up."
-        scores: {utilitarian: 3, deontological: 2, virtue: 3}
+      - text: "File the full report with her name, as policy requires, and add a note asking that she not be punished."
+        outcome: "Her report found the entry point. She got a written warning anyway."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Fast reporting shrinks the damage, and others will report next time."
-          deontological: "Reporting incidents is required; honesty is honored, not punished."
-          virtue: "Shows fairness and compassion while staying honest."
+          utilitarian: "The entry point was found, but staff saw that reporting gets you written up."
+          deontological: "A complete, honest report is the rule. You followed it."
+          virtue: "Honest, and you spoke up for her."
         effects: {grid: 10}
-      - text: "Report her name to management so she can be disciplined."
-        outcome: "She was let go. Two other employees later hid their own phishing clicks."
-        scores: {utilitarian: -1, deontological: 1, virtue: -2}
+      - text: "Report the entry point right away, but leave her name out."
+        outcome: "The hole was closed within the hour. Staff learned it's safe to speak up."
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
         why:
-          utilitarian: "A culture of fear makes the next incident worse."
-          deontological: "You followed a rule, but treated her as a means to an example."
-          virtue: "Harsh rather than just; she came forward honestly."
+          utilitarian: "Fastest fix, and people will keep reporting their mistakes."
+          deontological: "An incomplete report breaks the policy you agreed to."
+          virtue: "Kind, but you decided alone what the truth should include."
+        effects: {grid: 10, career: -5}
+      - text: "Walk with her to the security lead so she can report it herself, and stay beside her while she does."
+        outcome: "Priya told it herself. The security lead thanked her in front of the team."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "Same fix, a few minutes slower."
+          deontological: "The report was made, fully and honestly."
+          virtue: "You helped her find her own courage instead of carrying it for her."
+        effects: {grid: 5, trust: 5}
       - text: "Tell her to keep it quiet. No one needs to know."
         outcome: "The entry point stayed hidden for days and the attackers came back through it."
         scores: {utilitarian: -2, deontological: -3, virtue: -2}
@@ -84,25 +111,36 @@ nodes:
     when: "Night 1, 2:04 AM"
     text: >
       The intrusion detection system flags unusual commands being sent to the
-      Millbrook substation. Your manager isn't answering his phone. What do you do?
+      Millbrook substation. Your manager isn't answering his phone. The incident
+      plan says to escalate to the on-call director and wait for authorization
+      before cutting anything off.
     choices:
       - text: "Cut the substation off the network immediately."
         next: isolated
         outcome: "Attack stopped, but 20,000 homes lost power for 3 hours."
-        scores: {utilitarian: 1, deontological: 0, virtue: 2}
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
         why:
-          utilitarian: "Stops a bigger disaster, but causes a real outage."
-          deontological: "Acting without authorization skips the plan you agreed to follow."
-          virtue: "Decisive courage when it counts."
+          utilitarian: "A 3-hour outage beats an attacker loose in the grid."
+          deontological: "You acted without the authorization the plan requires."
+          virtue: "Decisive, but you didn't even try to reach anyone first."
         effects: {grid: -10, career: -5}
-      - text: "Follow the incident response plan and escalate to the on-call director."
+      - text: "Follow the plan: escalate to the on-call director and wait for authorization."
         next: escalated
-        outcome: "Response was slower, but every step was documented and authorized."
+        outcome: "Twenty minutes of waiting, but every step was documented and authorized."
         scores: {utilitarian: 0, deontological: 3, virtue: 1}
         why:
-          utilitarian: "Slower response let the attacker poke around longer."
+          utilitarian: "The attacker had twenty more minutes inside the grid."
           deontological: "The plan exists for exactly this moment. You followed it."
-          virtue: "Prudent, though a little cautious."
+          virtue: "Prudent, but you let the plan think for you."
+        effects: {grid: -5}
+      - text: "Wake up Ruth, the senior engineer who built the system (she's not on call), admit you're unsure, and decide together."
+        next: isolated
+        outcome: "Ruth talked you through cutting off only the hijacked controls. 6,000 homes lost power, not 20,000."
+        scores: {utilitarian: 2, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "A smaller outage, after a few extra minutes."
+          deontological: "She isn't in the plan's chain of command."
+          virtue: "Humble enough to ask for help, and still willing to act."
         effects: {grid: -5}
       - text: "Quietly watch the attacker to gather intelligence."
         next: watching
@@ -117,19 +155,38 @@ nodes:
   isolated:
     when: "Night 1, 3:10 AM"
     text: >
-      The attack stops. But Mercy General Hospital is in the outage area and is
-      running on backup generators. A reporter from the Valley Herald calls your
-      desk line asking what happened.
+      The attack stops. Mercy General Hospital is in the outage area and is
+      running on backup generators. A reporter from the Valley Herald is on your
+      desk line asking what happened. Policy says only the communications team
+      talks to the press.
     choices:
       - text: "Tell the reporter the truth: it was a cyberattack, and it's contained."
         next: forensics
-        outcome: "Public trust held, but the attackers learned they'd been detected."
-        scores: {utilitarian: 1, deontological: 2, virtue: 3}
+        outcome: "The Herald ran the true story by 5 a.m. The attackers learned they'd been spotted."
+        scores: {utilitarian: 1, deontological: 1, virtue: 3}
         why:
-          utilitarian: "Honesty kept trust, but tipped off the attackers."
-          deontological: "Truth-telling is a duty, though you aren't the company spokesperson."
-          virtue: "Honest and brave under pressure."
+          utilitarian: "Honest, but it tipped off the attackers before they were traced."
+          deontological: "Truthful, but speaking to the press isn't your role."
+          virtue: "Candid and brave under pressure."
         effects: {trust: 10, career: -5}
+      - text: "Say you can't comment, and route the call to the communications team as policy says."
+        next: forensics
+        outcome: "A full, honest statement came out at 8 a.m. through the proper channel."
+        scores: {utilitarian: 1, deontological: 3, virtue: 1}
+        why:
+          utilitarian: "Accurate, but the hospital and the public waited five hours."
+          deontological: "No lie told, and you respected your role."
+          virtue: "Correct, but a little too comfortable hiding behind policy."
+        effects: {trust: 5}
+      - text: "Hang up on the reporter and call the hospital first to make sure their generators have fuel."
+        next: forensics
+        outcome: "One generator was nearly dry. A fuel truck reached Mercy General by 4 a.m."
+        scores: {utilitarian: 3, deontological: 0, virtue: 2}
+        why:
+          utilitarian: "Patients on ventilators matter more than a press call."
+          deontological: "No duty broken, but no duty met either: the hospital has its own plan."
+          virtue: "Caring, if abrupt with the reporter."
+        effects: {grid: 5, trust: -5}
       - text: "Say it was \"routine maintenance.\""
         next: leak
         outcome: "The lie was later exposed, and the utility's credibility collapsed."
@@ -139,15 +196,6 @@ nodes:
           deontological: "Lying is wrong even when it's convenient."
           virtue: "Dishonest and cowardly."
         effects: {trust: -20}
-      - text: "Say you can't comment yet, and route the call to the communications team."
-        next: forensics
-        outcome: "A full, honest statement came out at 8 a.m. through the proper channel."
-        scores: {utilitarian: 2, deontological: 3, virtue: 2}
-        why:
-          utilitarian: "Accurate information, at the right time, from the right people."
-          deontological: "No lie told, and you respected your role."
-          virtue: "Prudent and honest at once."
-        effects: {trust: 5}
 
   escalated:
     when: "Night 1, 2:30 AM"
@@ -156,15 +204,33 @@ nodes:
       he asks you to leave the breach out of the report to federal regulators,
       "to avoid a seven-figure fine."
     choices:
-      - text: "Refuse, and report the breach as the law requires."
+      - text: "Refuse, and file the breach report with the regulator yourself, right now, as the law requires."
         next: forensics
-        outcome: "The utility paid a fine, and other utilities were warned in time."
-        scores: {utilitarian: 2, deontological: 3, virtue: 3}
+        outcome: "The report went in on time. Halvorsen moved you to the day shift."
+        scores: {utilitarian: 2, deontological: 3, virtue: 2}
         why:
-          utilitarian: "A fine is small compared to other grids getting hit."
+          utilitarian: "Other utilities were warned, but you lost your seat on the response team."
           deontological: "The law and your professional code both require reporting."
-          virtue: "Integrity even when your boss pushes back."
+          virtue: "Integrity, though you didn't give him a chance to do it right."
         effects: {career: -10, trust: 5}
+      - text: "Say nothing to him, but file an anonymous tip with the regulator."
+        next: forensics
+        outcome: "The breach was reported, and you stayed on the response team to finish the fix."
+        scores: {utilitarian: 3, deontological: 1, virtue: 0}
+        why:
+          utilitarian: "The warning gets out and you keep your job, where you're needed most."
+          deontological: "The report gets made, but you misled your boss about where you stand."
+          virtue: "You avoided the hard conversation."
+        effects: {trust: 5}
+      - text: "Tell him to his face you won't do it, and give him until noon to file it himself before you do."
+        next: forensics
+        outcome: "Halvorsen filed it at 11:40. He didn't thank you, but he didn't punish you either."
+        scores: {utilitarian: 1, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "A nine-hour delay in warning other utilities."
+          deontological: "The report was made, though later than the law intends."
+          virtue: "Honest and direct, and you gave him a chance to do the right thing."
+        effects: {trust: 5, career: -5}
       - text: "Go along with the director."
         next: leak
         outcome: "A neighboring utility got hit by the same attacker weeks later."
@@ -174,14 +240,6 @@ nodes:
           deontological: "Breaking the law on orders is still breaking the law."
           virtue: "Goes along to get along."
         effects: {career: 5}
-      - text: "Say nothing to him, but file an anonymous tip with the regulator."
-        next: forensics
-        outcome: "The breach was reported, but your director never knew where you stood."
-        scores: {utilitarian: 2, deontological: 1, virtue: 0}
-        why:
-          utilitarian: "Gets the warning out without risking your job."
-          deontological: "The report gets made, but you sidestep honesty with your boss."
-          virtue: "Some courage, not all of it."
 
   watching:
     when: "Night 1, 2:40 AM"
@@ -245,12 +303,12 @@ nodes:
       - text: "Share the warning signs with other utilities through the industry's sharing center now."
         next: patch
         outcome: "Two other utilities found and blocked the same attackers."
-        scores: {utilitarian: 3, deontological: 1, virtue: 2}
+        scores: {utilitarian: 3, deontological: 0, virtue: 1}
         why:
           utilitarian: "Protects millions of people in other communities."
-          deontological: "Helps others, but goes around legal's instruction."
-          virtue: "Generous and brave, if a little impatient."
-        effects: {trust: 5, career: -5}
+          deontological: "You went around a direct instruction from your own legal team."
+          virtue: "Generous, but impatient and alone."
+        effects: {trust: 5, career: -10}
       - text: "Wait for legal to approve, then share."
         next: patch
         outcome: "One utility was hit during the week of waiting."
@@ -259,6 +317,15 @@ nodes:
           utilitarian: "Delay had a real cost for another community."
           deontological: "Followed the process you're bound by."
           virtue: "Prudent, but maybe too careful."
+      - text: "Go to the general counsel in person, explain what's at stake, and ask for a one-day review instead of a week."
+        next: patch
+        outcome: "She cleared it by the next morning. Every other utility was warned in time."
+        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        why:
+          utilitarian: "A one-day delay, not a week. Small cost."
+          deontological: "You worked within the process, though you pushed on it."
+          virtue: "Courage and practical wisdom: you changed the process instead of breaking it."
+        effects: {trust: 5}
       - text: "Keep it internal. Sharing makes us look bad."
         next: patch
         outcome: "Three utilities were hit by the same attackers."
@@ -272,29 +339,39 @@ nodes:
   patch:
     when: "Day 3, 7:00 AM"
     text: >
-      The permanent fix means taking the control system offline for six hours,
-      during the heat wave. The other option is a partial workaround now and the
-      full fix in the fall. The budget is also tight, and someone suggests just
-      skipping it.
+      The permanent fix means taking the control system offline for six hours.
+      In this heat wave, that means rolling outages, and elderly people without
+      air conditioning are at real risk. The other option is a partial workaround
+      now and the full fix later. Federal rules say a known hole must be fixed
+      "without delay." Someone suggests just skipping it to save money.
     choices:
-      - text: "Fix it now with planned, announced rolling outages and cooling centers open."
+      - text: "Fix it now, as the rules require, with announced rolling outages and cooling centers open."
         next: end_transparent
-        outcome: "A rough afternoon, but the hole was closed for good."
-        scores: {utilitarian: 2, deontological: 2, virtue: 3}
+        outcome: "The hole was closed for good. Two elderly residents were hospitalized for heat."
+        scores: {utilitarian: 1, deontological: 3, virtue: 2}
         why:
-          utilitarian: "Short planned pain prevents a long unplanned disaster."
-          deontological: "Keeps your duty to secure the system and warn the public."
-          virtue: "Responsible and caring for those who suffer most in the heat."
-        effects: {grid: 10, trust: 5}
-      - text: "Apply the workaround now with extra monitoring, and do the full fix in the fall."
+          utilitarian: "Real people were hurt by the outage you chose."
+          deontological: "The rule says fix known holes without delay. You did."
+          virtue: "Responsible, and you planned for the people most at risk."
+        effects: {grid: 10, trust: -5}
+      - text: "Apply the workaround now with extra monitoring, and do the full fix in October."
         next: end_balanced
-        outcome: "The workaround held. The full fix happened in October."
-        scores: {utilitarian: 2, deontological: 1, virtue: 2}
+        outcome: "The workaround held. No one lost power in the heat. The full fix happened in October."
+        scores: {utilitarian: 3, deontological: 1, virtue: 1}
         why:
-          utilitarian: "Balances heat risk against cyber risk."
-          deontological: "Your duty to secure the system is only partly met."
-          virtue: "Practical wisdom: no perfect option, so you chose carefully."
+          utilitarian: "No heat injuries and no break-ins. The best result for everyone."
+          deontological: "A known hole stayed partly open for months, against the rules."
+          virtue: "Practical, but you put the hard part off on someone in the fall."
         effects: {grid: 5}
+      - text: "Wait four days for the heat to break, and take the overnight monitoring shifts yourself until then."
+        next: end_transparent
+        outcome: "Four sleepless nights. Nothing got through. The fix went in on a cool Monday."
+        scores: {utilitarian: 2, deontological: 1, virtue: 3}
+        why:
+          utilitarian: "Safe outcome, though you were exhausted and might have missed something."
+          deontological: "Four days is still a delay the rules don't allow."
+          virtue: "You carried the risk yourself instead of handing it to others."
+        effects: {grid: 5, career: 5}
       - text: "Skip it. The budget can't take it."
         next: end_rehacked
         outcome: "The attackers came back through the same hole in November."
